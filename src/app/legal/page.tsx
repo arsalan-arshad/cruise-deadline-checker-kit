@@ -44,6 +44,26 @@ export default function LegalPage() {
           site.
         </p>
       </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-slate-900">Operator contact</h2>
+        <p className="text-sm leading-6 text-slate-800">
+          Site operator:{" "}
+          <a
+            href="https://arsalandev.studio"
+            className="underline"
+            rel="noopener noreferrer"
+          >
+            ArsalanDev / arsalandev.studio
+          </a>
+          . Email:{" "}
+          <a href="mailto:contact@arsalandev.studio" className="underline">
+            contact@arsalandev.studio
+          </a>
+          . This is contact credit only; it does not create an attorney-client
+          relationship.
+        </p>
+      </section>
     </main>
   );
 }
