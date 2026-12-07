@@ -1,0 +1,35 @@
+---
+description: Cruise claim deadline checker: non-negotiable project rules (mirror of AGENTS.md)
+alwaysApply: true
+---
+
+# Cruise Claim Deadline Checker: key rules
+
+Full instructions are in `AGENTS.md` and `docs/`. If this file and `AGENTS.md` ever differ, `AGENTS.md` wins and this file must be updated.
+
+## Stack
+- Next.js App Router + TypeScript (strict) + Tailwind. Static export (`output: "export"`). No database, no API routes, no server actions, no auth, no tracking cookies.
+- Pure logic in `src/lib/`, covered by Vitest. Client components only for the checker form and result.
+- Ask before adding any runtime dependency.
+
+## Privacy
+- Never store, log, send or put in a URL the incident date, claim type or injury details. Calculation happens in the browser memory only. No localStorage, sessionStorage or cookies for them.
+
+## Wording
+- The disclaimer component renders on every result and every cruise-line page. Tests must fail if it is missing.
+- Never write "time barred", "time-barred", "too late", "you still have time", "you have a case" or any legal conclusion. Show the contract text and the arithmetic only.
+- No legal advice. No lead forms, no "find me a lawyer", no referral or paid-placement features.
+
+## Data (`data/cruise-lines.json`)
+- Never change deadline data without a source. Each rule needs: verbatim clause quote, clause reference, source URL, version label, version date (or null), `verifiedAt`.
+- Never invent or infer numbers, forums or dates. If unsure, stop and ask.
+- Never remove flags or upgrade `verificationStatus` unless the owner says they re-read the contract. MSC stays `unverified-secondary`.
+- Automation (contract watcher) never edits the data file. A human does, then runs `node scripts/validate-data.mjs` and adds an entry to `data/changelog.json`.
+- Results always show version label, version date, verified date and the source link. Non-`verified` lines also show a warning from their flags.
+
+## Dates
+- UTC `Date`, `YYYY-MM-DD` strings at the edges. Months are calendar months, clamped to the last day of a shorter month. Days are plain days. Test vectors are in `docs/DATA.md`.
+
+## Done means
+- `npm run lint`, `npm run typecheck`, `npm test`, `node scripts/validate-data.mjs`, `npm run build` all pass.
+- Never post, email or contact anyone on the owner's behalf.

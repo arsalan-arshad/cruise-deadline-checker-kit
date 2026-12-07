@@ -1,0 +1,88 @@
+name: contract-watch
+
+# Weekly: fetch each cruise line's contract page, hash the claim-related text, compare with the
+# committed snapshot, and open a GitHub issue for a human when something changed or a fetch keeps failing.
+# The workflow NEVER edits data/cruise-lines.json. See docs/MONITORING.md.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC (11:17 Asia/Karachi)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # commit refreshed snapshots
+  issues: write   # open review issues
+
+concurrency:
+  group: contract-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pdftotext (poppler-utils)
+        run: sudo apt-get update -y && sudo apt-get install -y poppler-utils
+
+      - name: Validate rules file
+        run: node scripts/validate-data.mjs
+
+      - name: Fetch, digest, compare
+        id: watch
+        run: node scripts/contract-watch.mjs
+
+      - name: Commit refreshed snapshots
+        run: |
+          git config user.name "contract-watch[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/snapshots/hashes.json data/snapshots/*.txt
+          if git diff --cached --quiet; then
+            echo "No snapshot changes."
+          else
+            git commit -m "chore(watch): refresh contract snapshots [skip ci]"
+            git push
+          fi
+
+      - name: Ensure labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create contract-change --color D93F0B --description "A cruise contract page changed; human review needed" || true
+          gh label create manual-check --color FBCA04 --description "Contracts that cannot be fetched by curl" || true
+
+      - name: Open an issue when a contract changed or a fetch keeps failing
+        if: steps.watch.outputs.needs_issue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Contract watch: review needed ($(date -u +%F))" \
+            --label contract-change \
+            --body-file data/snapshots/report.md
+
+      - name: Monthly reminder for contracts the watcher cannot fetch (MSC, Virgin Voyages)
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%d)" -le 7 ]; then
+            gh issue create \
+              --title "Manual contract check due ($(date -u +%B\ %Y)): MSC and Virgin Voyages" \
+              --label manual-check \
+              --body "Open each contract in a real browser, compare the notice/suit/forum clauses with data/cruise-lines.json, and update verifiedAt. MSC is still unverified-secondary until its own contract text has been read. Links are in data/cruise-lines.json (source.url)."
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-watch-report
+          path: data/snapshots/report.*
+          if-no-files-found: ignore

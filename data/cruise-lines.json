@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "dataVersion": "2026-12-07.1",
+    "lastFullReview": "2026-12-07",
+    "attorneyReviewed": false,
+    "description": "Notice, suit-filing, service and forum rules from each cruise line's published passenger ticket contract. Research snapshot, not legal advice. Re-verify every entry before launch and on every contract change.",
+    "federalFloor": "46 U.S.C. § 30526: for ocean-going vessels, a cruise line may not set less than 6 months for written notice or 1 year for suit (injury or death).",
+    "units": {
+      "days": "plain days",
+      "months": "calendar months (same day of month; if absent, last day of month)",
+      "years": "calendar years"
+    },
+    "anchors": {
+      "incident": "date of the injury, illness or death",
+      "disembarkation": "date guest is landed from the vessel",
+      "cruise-termination": "actual or scheduled end of the cruise",
+      "scheduled-termination": "scheduled end date of the cruise",
+      "claim-arose": "date the claim arose",
+      "cause-arose": "date the cause of action arose",
+      "voyage-termination": "end of the voyage",
+      "cruise-tour-termination": "end of the cruise tour"
+    },
+    "verificationStatusValues": {
+      "verified": "Clause read in the carrier's own contract; version date known",
+      "verified-undated": "Clause read in the carrier's own contract; no version date shown",
+      "verified-partial": "Clause read, but the applicable (e.g. U.S.) text is not separately confirmed",
+      "unverified-secondary": "Not read in the carrier's contract; figures come from secondary sources. Do not present as verified."
+    }
+  },
+  "lines": [
+    {
+      "id": "carnival",
+      "name": "Carnival Cruise Line",
+      "slug": "carnival-cruise-injury-deadline",
+      "carrier": "Carnival Cruise Line (Carnival Corporation)",
+      "verificationStatus": "verified-undated",
+      "source": {
+        "title": "Carnival Cruise Ticket Contract",
+        "url": "https://www.carnival.com/about-carnival/legal-notice/ticket-contract",
+        "pdfUrl": null,
+        "versionLabel": "No version date shown on the page",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "Ticket contract text; ignore the privacy notice dates on the same page",
+        "watch": {
+          "startMarker": "THIS DOCUMENT IS A LEGALLY BINDING CONTRACT ISSUED BY CARNIVAL",
+          "endMarker": "Cruise Line Passenger Bill of Rights"
+        }
+      },
+      "flags": [
+        {
+          "code": "VERSION_UNDATED",
+          "severity": "warn",
+          "message": "The ticket contract page shows no version date (the 7/14/2025 and 6/26/2025 dates on the page belong to the privacy notices). Record the fetch date and hash instead."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "The contract in force at the time of booking may differ from the current page."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "days",
+            "value": 185,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars to Carnival"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida (Miami); if federal courts lack subject-matter jurisdiction, a court in Miami-Dade County, Florida",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": "Clause 14(c) also covers admiralty jurisdiction and jury waiver language."
+          },
+          "clauseRef": "Clause 14(a)",
+          "quote": "(a) Carnival shall not be liable for any claims whatsoever for personal injury, illness or death of the Guest, unless full particulars in writing are given to Carnival within 185 days after the date of the injury, event, illness or death giving rise to the claim. Suit to recover on any such claim shall not be maintainable unless filed within one year after the date of the injury, event, illness or death, and unless served on Carnival within 120 days after filing. Guest expressly waives all other potentially applicable state or federal limitations periods.",
+          "forumClauseRef": "Clause 14(c)",
+          "forumQuote": "(c) Except as provided in Clauses 14 (d) and 14(e) below, it is agreed by and between the Guest and Carnival that all disputes and matters whatsoever arising under, in connection with or incident to this Contract or the Guest’s cruise, including travel to and from the Vessel, shall be litigated, if at all, before the United States District Court for the Southern District of Florida in Miami, or as to those lawsuits to which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in Miami-Dade County, Florida, U.S.A. to the exclusion of the Courts of any other county, state or country. Guest hereby consents to such exclusive jurisdiction and waives any jurisdictional, venue or other objection that may be available.",
+          "notes": [
+            "Guest expressly waives other limitation periods (same clause)."
+          ]
+        },
+        "other": {
+          "scope": "Claims other than personal injury, illness or death",
+          "notice": {
+            "unit": "days",
+            "value": 30,
+            "anchor": "disembarkation"
+          },
+          "suit": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "disembarkation"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "Same forum as injury claims; claims under $8,000 must go to a small claims court in Miami-Dade County, Florida",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": "Clause 14(d): disputes with damages under $8,000 go to Miami-Dade small claims court."
+          },
+          "clauseRef": "Clause 14(b)",
+          "quote": "(b) Carnival shall not be liable for any claims whatsoever, other than for personal injury, illness or death of the Guest, unless full particulars in writing are given to Carnival within 30 days after the Guest is landed from the Vessel or in the case the Voyage is abandoned, within 30 days thereafter. Legal proceedings to recover on any claim whatsoever other than for personal injury, illness or death shall not be maintainable unless commenced within six months after the date Guest is landed from the Vessel or in the case the Voyage is abandoned, within six months thereafter, and unless served upon Carnival within 120 days after commencement. Guest expressly waives all other potentially applicable state or federal limitation periods for claims which include, but are not limited to, allegations concerning any and all civil rights, the Americans With Disabilities Act (ADA), trade [...]",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Clock runs from the date the guest is landed from the vessel, not from the incident."
+          ]
+        }
+      }
+    },
+    {
+      "id": "royal-caribbean",
+      "name": "Royal Caribbean",
+      "slug": "royal-caribbean-cruise-injury-deadline",
+      "carrier": "Royal Caribbean Cruises Ltd. (U.S. guests, cruises with a U.S. nexus)",
+      "verificationStatus": "verified",
+      "source": {
+        "title": "Royal Caribbean Cruise/CruiseTour Ticket Contract, United States",
+        "url": "https://www.royalcaribbean.com/guest-terms/us/united-states-english/",
+        "pdfUrl": null,
+        "versionLabel": "Footer code R(US)OCT2026",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "The page contains an international clause (UK notice address) and a U.S. clause (Miami address); use the U.S. clause"
+      },
+      "flags": [
+        {
+          "code": "VERSION_MONTH_ONLY",
+          "severity": "info",
+          "message": "Version shown only as the footer code R(US)OCT2026 (October 2026); no day-level date."
+        },
+        {
+          "code": "TWO_CLAUSES",
+          "severity": "info",
+          "message": "The page has two sets of notice addresses (international and U.S.). The U.S. rule is used here."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "Bookings made before the current version may be governed by an earlier contract."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars to Royal Caribbean Cruises Ltd., 1050 Caribbean Way, Miami FL 33132, or guestclaims@rccl.com (per clause text)"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida, in Miami-Dade County; a court in Miami-Dade County if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "S.D. Fla. (Miami-Dade)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Section 10.b(ii)(A)",
+          "quote": "(A) FOR PERSONAL INJURY/ILLNESS/DEATH CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER, THE VESSEL OR THE TRANSPORT FOR PERSONAL INJURY, ILLNESS OR DEATH OF ANY GUEST UNLESS WRITTEN NOTICE OF THE CLAIM, WITH FULL PARTICULARS, IS DELIVERED TO THE CARRIER AT THE FOLLOWING ADDRESS, C/O ROYAL CARIBBEAN CRUISES LTD., 1050 CARIBBEAN WAY, MIAMI, FL 33132 OR VIA EMAIL TO guestclaims@rccl.com, WITHIN SIX (6) MONTHS FROM THE DATE OF THE INJURY, ILLNESS OR DEATH AND SUIT IS COMMENCED (FILED) WITHIN ONE (1) YEAR FROM THE DATE OF SUCH INJURY, ILLNESS OR DEATH AND PROCESS SERVED WITHIN 120 DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": "Section 10.b(i)",
+          "forumQuote": "(i) FORUM SELECTION: EXCEPT AS PROVIDED IN SECTION 10.c. BELOW, ALL DISPUTES, CLAIMS OR OTHER MATTER OF ANY DESCRIPTION ARISING OUT OF, IN CONNECTION WITH OR IN ANY WAY RELATED OR INCIDENT TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT (INCLUDING A CLAIM FOR PERSONAL INJURY, ILLNESS OR DEATH OF A GUEST) MUST BE LITIGATED, IF AT ALL, IN AND BEFORE THE COURTS OF ENGLAND AND WALES, TO THE EXCLUSION OF ALL OTHER COURTS OR TRIBUNALS. GUEST HEREBY CONSENTS TO JURISDICTION AND WAIVES ANY VENUE OR OTHER OBJECTION THAT GUEST MAY HAVE TO ANY SUCH ACTION OR PROCEEDING BEING BROUGHT IN THE COURTS OF ENGLAND AND WALES. (ii) GOVERNING LAW: THIS AGREEMENT AND ALL DISPUTES OR CLAIMS WHATSOEVER BY GUEST ARISING FROM OR RELATED TO THIS AGREEMENT SHALL IN ALL RESPECTS, AND WITHOUT REGARD TO CONFLICT OF LAW PRINCIPLES, BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH ENGLISH LAW. FOR THE [...]",
+          "notes": []
+        },
+        "other": {
+          "scope": "All claims other than personal injury, illness or death",
+          "notice": null,
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "cause-arose"
+          },
+          "serviceDays": null,
+          "resolution": "arbitration",
+          "forum": {
+            "summary": "Arbitration (Section 10.c); no court forum for these claims",
+            "courts": [],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "Section 10.b(ii)(B)",
+          "quote": "(B) FOR ALL OTHER CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER, THE VESSEL OR THE TRANSPORT FOR ANY CAUSE OF ACTION ARISING OUT OF OR RELATED TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT, UNLESS ARBITRATION IS COMMENCED WITHIN ONE (1) YEAR FROM THE DATE SUCH CAUSE AROSE OR BE FOREVER BARRED",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Arbitration must be commenced within one year from the date the cause arose."
+          ]
+        }
+      }
+    },
+    {
+      "id": "celebrity",
+      "name": "Celebrity Cruises",
+      "slug": "celebrity-cruise-injury-deadline",
+      "carrier": "Celebrity Cruises Inc.",
+      "verificationStatus": "verified-undated",
+      "source": {
+        "title": "Celebrity Cruise Ticket Contract (PDF), linked from the U.S. guest terms page",
+        "url": "https://www.celebritycruises.com/content/dam/celebrity/pdf/Cruise-Ticket-Contract-Celebrity.pdf",
+        "pdfUrl": "https://www.celebritycruises.com/content/dam/celebrity/pdf/Cruise-Ticket-Contract-Celebrity.pdf",
+        "versionLabel": "No date; footer code COA110818 (may indicate a 2018 edition)",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "Landing page https://www.celebritycruises.com/guest-terms/united-states/ links to the PDF and also lists a separate Resale (charter) contract"
+      },
+      "flags": [
+        {
+          "code": "VERSION_UNDATED",
+          "severity": "warn",
+          "message": "The PDF carries no date and the footer code COA110818 may point to a 2018 edition. Re-verify against the live U.S. guest terms page before launch."
+        },
+        {
+          "code": "RESALE_CONTRACT",
+          "severity": "info",
+          "message": "Celebrity publishes a separate Resale Cruise Ticket Contract for guests who bought through a third party or on a charter; its terms were not read."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "The contract in force at booking may differ from the current PDF."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars to Celebrity Cruises Inc., 1050 Caribbean Way, Miami FL 33132"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida, in Miami-Dade County; a court in Miami-Dade County if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "S.D. Fla. (Miami-Dade)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Section 10(a)",
+          "quote": "a. TIME LIMITS FOR PERSONAL INJURY/ILLNESS/DEATH CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST CARRIER, THE VESSEL OR THE TRANSPORT FOR PERSONAL INJURY, ILLNESS OR DEATH OF ANY PASSENGER UNLESS WRITTEN NOTICE OF THE CLAIM, WITH FULL PARTICULARS, SHALL BE DELIVERED TO CARRIER AT THE FOLLOWING ADDRESS, C/O CELEBRITY CRUISES INC., 1050 CARIBBEAN WAY, MIAMI, FL 33132, WITHIN SIX (6) MONTHS FROM THE DATE OF THE INJURY, ILLNESS OR DEATH AND SUIT IS COMMENCED (FILED) WITHIN ONE (1) YEAR FROM THE DATE OF SUCH INJURY, ILLNESS OR DEATH AND PROCESS SERVED WITHIN 120 DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": "Section 9(a)",
+          "forumQuote": "a. EXCEPT AS PROVIDED IN SECTION 10 (b) WITH REGARD TO CLAIMS OTHER THAN FOR PERSONAL INJURY, ILLNESS OR DEATH OF A PASSENGER , IT IS AGREED BY AND BETWEEN PASSENGER AND CARRIER THAT ALL DISPUTES AND MATTERS WHATSOEVER ARISING UNDER, IN CONNECTION WITH OR INCIDENT TO THIS AGREEMENT, PASSENGER'S CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT, SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE THE UNITED STATES DISTRICT COURT FOR THE SOUTHERN DISTRICT OF FLORIDA LOCATED IN MIAMI-DADE COUNTY, FLORIDA, U.S.A., (OR AS TO THOSE LAWSUITS TO WHICH THE FEDERAL COURTS OF THE UNITED STATES LACK SUBJECT MATTER JURISDICTION, BEFORE A COURT LOCATED IN MIAMI-DADE COUNTY, FLORIDA, U.S.A.) TO THE EXCLUSION OF THE COURTS OF ANY OTHER STATE, TERRITORY OR COUNTRY.",
+          "notes": []
+        },
+        "other": {
+          "scope": "All claims other than personal injury, illness or death",
+          "notice": null,
+          "suit": null,
+          "serviceDays": null,
+          "resolution": "arbitration",
+          "forum": {
+            "summary": "Arbitration under Section 10(b); notice and suit deadlines for these claims were not extracted",
+            "courts": [],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "Section 10(b)",
+          "quote": null,
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Deadlines not extracted. Show 'check your ticket'."
+          ]
+        }
+      }
+    },
+    {
+      "id": "ncl",
+      "name": "Norwegian Cruise Line",
+      "slug": "ncl-cruise-injury-deadline",
+      "carrier": "Norwegian Cruise Line",
+      "verificationStatus": "verified",
+      "source": {
+        "title": "Norwegian Cruise Line Guest Ticket Contract (U.S. English)",
+        "url": "https://www.ncl.com/sites/default/files/US_EN_Guest_Ticket_Contract_February_2026.pdf",
+        "pdfUrl": "https://www.ncl.com/sites/default/files/US_EN_Guest_Ticket_Contract_February_2026.pdf",
+        "versionLabel": "02/2026 (NCL downloads page: last updated 02/01/2026)",
+        "versionDate": "2026-02-01",
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "Download index https://www.ncl.com/cruise-preparation/downloads/docs lists the current file; the PDF filename changes with each edition"
+      },
+      "flags": [
+        {
+          "code": "FILENAME_CHANGES",
+          "severity": "info",
+          "message": "The PDF filename contains the month (February_2026). When NCL publishes a new edition the URL changes; the watcher should also check the downloads index page."
+        },
+        {
+          "code": "SERVICE_NOT_STATED",
+          "severity": "info",
+          "message": "No service-of-process window was found in the injury clause."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "The contract in force at booking may differ."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "days",
+            "value": 185,
+            "anchor": "incident",
+            "delivery": "Written notice with a complete factual account to nclguestclaims@ncl.com or by mail to 7665 Corporate Center Drive, Miami FL 33126, ATTN: Claims Department"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": null,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida, in Miami; a court of competent jurisdiction in Miami-Dade County if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": "Section 15 also contains a separate venue rule for cruises that do not touch a U.S. port."
+          },
+          "clauseRef": "Section 11(a)",
+          "quote": "(a) SUITS FOR INJURY, ILLNESS OR DEATH: THE GUEST AGREES THAT NO SUIT, WHETHER BROUGHT IN REM OR IN PERSONAM, SHALL BE MAINTAINED AGAINST THE CARRIER FOR EMOTIONAL OR PHYSICAL INJURY, ILLNESS OR DEATH OF GUEST UNLESS WRITTEN NOTICE OF THE CLAIM, INCLUDING A COMPLETE FACTUAL ACCOUNT OF THE BASIS OF SUCH CLAIM, IS DELIVERED TO THE CARRIER VIA EMAIL TO nclguestclaims@ncl.com or VIA MAIL TO 7665 Corporate Center Drive, Miami, Florida 33126, ATTN: CLAIMS DEPARTMENT, WITHIN 185 CALENDAR DAYS FROM THE DATE OF THE INCIDENT GIVING RISE TO SUCH INJURY, ILLNESS OR DEATH; AND NO SUIT SHALL BE MAINTAINABLE UNLESS COMMENCED WITHIN ONE (1) YEAR FROM THE DAY OF THE INCIDENT GIVING RISE TO SUCH INJURY, ILLNESS OR DEATH, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": "Section 15(b)",
+          "forumQuote": "[...] THE UNITED STATES DISTRICT COURT FOR THE SOUTHERN DISTRICT OF FLORIDA IN MIAMI, FLORIDA, U.S.A., OR AS TO THOSE LAWSUITS FOR WHICH THE UNITED STATES DISTRICT COURT FOR THE SOUTHERN DISTRICT OF FLORIDA LACKS SUBJECT MATTER JURISDICTION, BEFORE A COURT OF COMPETENT JURISDICTION IN MIAMI-DADE COUNTY, FLORIDA, U.S.A., TO THE EXCLUSION OF THE COURTS OF ANY OTHER COUNTRY, STATE, CITY OR COUNTY WHERE SUIT MIGHT OTHERWISE BE BROUGHT.",
+          "notes": []
+        },
+        "other": {
+          "scope": "Claims described in Section 11(b), i.e. non-injury claims",
+          "notice": {
+            "unit": "days",
+            "value": 30,
+            "anchor": "cruise-termination"
+          },
+          "suit": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "claim-arose"
+          },
+          "serviceDays": null,
+          "resolution": "court-or-arbitration",
+          "forum": {
+            "summary": "See Section 15; some other claims are arbitrated (Section 15(c))",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Section 11(b)",
+          "quote": "(b) TIME LIMITATIONS: IN ANY EVENT, NO CLAIM DESCRIBED IN THIS SECTION MAY BE BROUGHT AGAINST CARRIER UNLESS WRITTEN NOTICE GIVING FULL PARTICULARS OF THE CLAIM IS DELIVERED TO THE CARRIER WITHIN THIRTY (30) DAYS OF TERMINATION OF THE CRUISE AND LEGAL ACTION ON SUCH CLAIM IS COMMENCED WITHIN SIX (6) MONTHS FROM THE DATE THE CLAIM AROSE, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Suit clock runs from the date the claim arose; notice clock from termination of the cruise."
+          ]
+        }
+      }
+    },
+    {
+      "id": "msc",
+      "name": "MSC Cruises",
+      "slug": "msc-cruise-injury-deadline",
+      "carrier": "MSC Cruises S.A. (MSC Cruises (USA) LLC is the U.S. sales agent)",
+      "verificationStatus": "unverified-secondary",
+      "source": {
+        "title": "MSC Standard Booking Terms and Conditions (USA)",
+        "url": "https://www.msccruisesusa.com/content/dam/msc-cruises/b2c-assets/b2c-countries/en_us/documents/terms-and-conditions/booking-terms-and-conditions.pdf",
+        "pdfUrl": "https://www.msccruisesusa.com/content/dam/msc-cruises/b2c-assets/b2c-countries/en_us/documents/terms-and-conditions/booking-terms-and-conditions.pdf",
+        "versionLabel": "Not confirmed",
+        "versionDate": null,
+        "verifiedAt": null,
+        "fetchMode": "manual",
+        "contentHint": "msccruisesusa.com returned 401 to scripted requests on 2026-12-07. Needs a real-browser check (Playwright) or manual monthly review."
+      },
+      "secondarySources": [
+        {
+          "title": "Scolaro Law: MSC Cruises USA contract terms",
+          "url": "https://usinjury.law/cruise-lines-we-sue/mediterranean-shipping-cruises-usa-lawsuit-attorney",
+          "retrievedAt": "2026-12-07"
+        }
+      ],
+      "flags": [
+        {
+          "code": "PRIMARY_NOT_VERIFIED",
+          "severity": "block",
+          "message": "The notice, suit and forum figures were NOT read in MSC's own contract text. The fetched copy lacked the claims section. They come from a law-firm page and search excerpts of MSC's terms. Verify in a browser before showing as fact."
+        },
+        {
+          "code": "FETCH_BLOCKED",
+          "severity": "warn",
+          "message": "MSC's site returns 401 to plain HTTP requests; the contract watcher cannot monitor it with curl."
+        },
+        {
+          "code": "ITINERARY_FORUM",
+          "severity": "warn",
+          "message": "Forum depends on itinerary: S.D. Florida for voyages with a U.S. port; courts of Naples, Italy otherwise; Bahamian courts for events at Ocean Cay (per secondary source)."
+        },
+        {
+          "code": "SERVICE_NOT_VERIFIED",
+          "severity": "info",
+          "message": "Service-of-process window not verified."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "days",
+            "value": 185,
+            "anchor": "incident",
+            "delivery": "Registered mail to MSC Cruises S.A. legal department in Geneva (per secondary source)"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": null,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida for voyages including a U.S. port; if federal court lacks jurisdiction, a court in Fort Lauderdale (per secondary source). Naples, Italy for voyages without a U.S. port.",
+            "courts": [
+              "S.D. Fla."
+            ],
+            "fallback": "Fort Lauderdale court (per secondary source)",
+            "conditions": "Ocean Cay events: Supreme Court of The Bahamas (per secondary source)."
+          },
+          "clauseRef": "Not confirmed in primary text",
+          "quote": null,
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Secondary source only. Do not present as a verified clause."
+          ]
+        },
+        "other": null
+      }
+    },
+    {
+      "id": "princess",
+      "name": "Princess Cruises",
+      "slug": "princess-cruise-injury-deadline",
+      "carrier": "Princess Cruise Lines, Ltd.",
+      "verificationStatus": "verified-partial",
+      "source": {
+        "title": "Princess Passage Contract (international page that the U.S. URL redirects to)",
+        "url": "https://www.princess.com/en-int/legal/passage-contract",
+        "pdfUrl": null,
+        "versionLabel": "August 2026, v1.0",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "https://www.princess.com/en-us/legal/passage-contract redirected to en-int on 2026-12-07"
+      },
+      "flags": [
+        {
+          "code": "US_TEXT_NOT_CONFIRMED",
+          "severity": "warn",
+          "message": "The U.S. contract URL redirected to the en-int page. A separate U.S.-specific text was not confirmed."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "The cancellation section differs by booking date, so other sections may too."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice giving full particulars"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 90,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida (Miami); a court in Miami-Dade County if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Claims for Injury, Illness or Death (limitations)",
+          "quote": "Claims for Injury, Illness or Death: In cases involving claims for Emotional Harm, bodily injury, illness to or death of any Guest, no lawsuit may be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to Carrier within 6 months from the date of the Emotional Harm, bodily injury, illness or death, (2) a lawsuit on such a claim is filed within 1 year from the date of the injury, illness or death, and (3) valid service of the lawsuit is made within 90 days of filing the complaint.",
+          "forumClauseRef": "Claims for Injury, Illness or Death (forum)",
+          "forumQuote": "Claims for Injury, Illness or Death: All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever, including without limitation those arising out of or relating to this Passage Contract or Your Cruise, shall be litigated in and before the United States District Court for the Southern District of Florida in Miami, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in Miami-Dade County, Florida, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale. You consent to jurisdiction and waive any objection that may be available to any such action being brought in such courts. All Other Claims; Agreement to Arbitrate: All [...]",
+          "notes": []
+        },
+        "other": {
+          "scope": "All claims other than injury, illness or death",
+          "notice": {
+            "unit": "days",
+            "value": 15,
+            "anchor": "cruise-termination"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "scheduled-termination"
+          },
+          "serviceDays": 90,
+          "resolution": "unknown",
+          "forum": {
+            "summary": "Not extracted for non-injury claims",
+            "courts": [],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "All Other Claims",
+          "quote": "All Other Claims: No claim of any kind, including without limitation alleged violations of civil rights, discrimination, consumer or privacy laws, or other statutory, constitutional or legal rights, or for any losses, damages or expenses relating to or in any way arising out of or connected with this Passage Contract or Guest's cruise, other than for emotional or bodily injury, illness or death of any Guest, shall be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to the Carrier within 15 days of the actual or scheduled termination date of the Cruise, whichever occurs first as specified in connection with this Contract, (2) legal action on such claim is commenced within 1 year from such scheduled termination date, and (3) valid notice or service of any such action is effected upon Carrier within 90 days after commencement of the action.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": [
+            "Notice clock runs from the actual or scheduled termination date, whichever occurs first."
+          ]
+        }
+      }
+    },
+    {
+      "id": "holland-america",
+      "name": "Holland America Line",
+      "slug": "holland-america-cruise-injury-deadline",
+      "carrier": "Holland America Line Limited",
+      "verificationStatus": "verified",
+      "source": {
+        "title": "Holland America Line Cruise Contract",
+        "url": "https://www.hollandamerica.com/en/legal-privacy/cruise-contract",
+        "pdfUrl": null,
+        "versionLabel": "July 2026, v1.0",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "Seattle-based carrier; the forum is W.D. Washington, not Florida"
+      },
+      "flags": [
+        {
+          "code": "FORUM_NOT_FLORIDA",
+          "severity": "info",
+          "message": "Forum is W.D. Washington at Seattle (King County court as fallback). Some law-firm pages say Miami for some editions; the current contract says Seattle."
+        },
+        {
+          "code": "SECONDARY_CONFLICT",
+          "severity": "warn",
+          "message": "Sky Law Firm and others describe the forum as varying by edition. Re-verify on each contract change."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "Different editions may apply to earlier bookings."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice giving full particulars"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 90,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, W.D. Washington at Seattle; a court in King County, Washington if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "W.D. Wash. (Seattle)"
+            ],
+            "fallback": "King County, WA court",
+            "conditions": null
+          },
+          "clauseRef": "Claims for Injury, Illness or Death (limitations)",
+          "quote": "(i) Claims for Injury, Illness or Death : In cases involving claims for Emotional Harm, bodily injury, illness to or death of any Guest, no lawsuit may be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to Carrier within 6 months from the date of the Emotional Harm, bodily injury, illness or death, (2) a lawsuit on such a claim is filed within 1 year from the date of the injury, illness or death, and (3) valid service of the lawsuit is made within 90 days of filing the complaint.",
+          "forumClauseRef": "Claims for Injury, Illness or Death (forum)",
+          "forumQuote": "(i) Claims for Injury, Illness or Death : All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever including without limitation those arising out of or relating to this Cruise Contract or Your Cruise, Cruisetour, Land Trip(s), or Air Package shall be litigated in and before the United States District Court for the Western District of Washington at Seattle, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in King County, State of Washington, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale. You consent to jurisdiction and waive any objection that may be available to any such action being brought in such [...]",
+          "notes": []
+        },
+        "other": {
+          "scope": "All claims other than injury, illness or death",
+          "notice": {
+            "unit": "days",
+            "value": 15,
+            "anchor": "cruise-termination"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "scheduled-termination"
+          },
+          "serviceDays": 90,
+          "resolution": "arbitration",
+          "forum": {
+            "summary": "Binding arbitration (New York Convention) for all other claims",
+            "courts": [],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "All Other Claims",
+          "quote": "(ii) All Other Claims : No claim of any kind, including without limitation alleged violations of civil rights, discrimination, consumer or privacy laws, or other statutory, constitutional or legal rights, or for any losses, damages or expenses relating to or in any way arising out of or connected with this Cruise Contract or Guest's cruise, Cruisetour, Land Trips and/or Air Package, other than for emotional or bodily injury, illness or death of any Guest, shall be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to the Carrier within 15 days of the actual or scheduled termination date of the Cruise, Cruisetour, or post-cruise Land Trip, whichever occurs first as specified in connection with this Contract, (2) legal action on such claim is commenced within 1 year from such scheduled termination date, and (3) valid notice or service of any such action is effected upon Carrier within 90 days after commencement of the action.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "disney",
+      "name": "Disney Cruise Line",
+      "slug": "disney-cruise-injury-deadline",
+      "carrier": "Disney Cruise Line",
+      "verificationStatus": "verified-undated",
+      "source": {
+        "title": "Disney Cruise Line Cruise Contract, United States",
+        "url": "https://disneycruise.disney.go.com/contracts-terms-safety/cruise-contract/united-states/",
+        "pdfUrl": null,
+        "versionLabel": "Version #16 (no date shown)",
+        "versionDate": null,
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "The bare /cruise-contract/ path redirects (302); use the /united-states/ URL"
+      },
+      "flags": [
+        {
+          "code": "VERSION_UNDATED",
+          "severity": "warn",
+          "message": "Only 'Version #16' is shown; no date. Use the version number as the change signal."
+        },
+        {
+          "code": "FORUM_NOT_MIAMI",
+          "severity": "info",
+          "message": "Forum is a Brevard County, Florida court or the M.D. Florida Orlando Division, not Miami."
+        },
+        {
+          "code": "OTHER_CLAIMS_PARTIAL",
+          "severity": "info",
+          "message": "Only the property-claim clock was extracted for non-injury claims."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars to the carrier at its office address in the contract"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "Any court of competent jurisdiction in Brevard County, Florida, or the U.S. District Court, M.D. Florida, Orlando Division",
+            "courts": [
+              "M.D. Fla. (Orlando)"
+            ],
+            "fallback": "Brevard County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Time limits clause (injury, illness, delay, detention, death)",
+          "quote": "NO SUIT SHALL BE MAINTAINABLE AGAINST CARRIER OR THE VESSEL FOR DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH OF THE GUEST, UNLESS WRITTEN NOTICE OF THE CLAIM WITH FULL PARTICULARS BE DELIVERED TO THE CARRIER AT ITS OFFICE AT THE ADDRESS SET FORTH HEREIN WITHIN SIX (6) MONTHS FROM THE DAY THAT THE EVENT THAT CAUSED SUCH DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH OF THE GUEST OCCURRED; AND IN NO EVENT SHALL ANY SUIT FOR ANY CAUSE AGAINST THE CARRIER OR THE VESSEL WITH RESPECT TO DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH BE MAINTAINABLE, UNLESS SUIT SHALL BE COMMENCED (FILED) WITHIN ONE (1) YEAR FROM THE DAY THAT THE EVENT THAT CAUSED THE DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH OF THE GUEST OCCURRED, AND PROCESS SERVED WITHIN ONE HUNDRED TWENTY (120) DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY, POSSESSION OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": "Forum selection clause",
+          "forumQuote": "IT IS AGREED BY AND BETWEEN GUEST AND CARRIER THAT ALL CLAIMS, DISPUTES AND MATTERS WHATSOEVER ARISING UNDER, ARISING OUT OF, OR RELATING TO THIS CRUISE CONTRACT SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE ANY COURT OF COMPETENT JURISDICTION LOCATED IN BREVARD COUNTY, FLORIDA, U.S.A., OR THE UNITED STATES DISTRICT COURT, MIDDLE DISTRICT OF FLORIDA, ORLANDO DIVISION, TO THE EXCLUSION OF COURTS LOCATED IN ANY OTHER COUNTY, DISTRICT, STATE, COUNTRY, TERRITORY OR POSSESSION.",
+          "notes": []
+        },
+        "other": {
+          "scope": "Loss of or damage to property only; other non-injury claims not extracted",
+          "notice": {
+            "unit": "days",
+            "value": 30,
+            "anchor": "voyage-termination"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "voyage-termination"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "Same Brevard County / M.D. Florida forum clause",
+            "courts": [
+              "M.D. Fla. (Orlando)"
+            ],
+            "fallback": "Brevard County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Time limits clause (loss of or damage to property)",
+          "quote": "NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER OR THE VESSEL UPON ANY CLAIM RELATING TO LOSS OF OR DAMAGE TO ANY PROPERTY UNLESS WRITTEN NOTICE OF THE CLAIM, WITH FULL PARTICULARS, SHALL BE DELIVERED TO THE CARRIER AT ITS OFFICE AT THE ADDRESS SET FORTH HEREIN WITHIN THIRTY (30) DAYS AFTER TERMINA¬TION OF THE VOYAGE TO WHICH THIS CRUISE CONTRACT RELATES; AND IN NO EVENT SHALL ANY SUIT FOR ANY CAUSE AGAINST THE CARRIER OR THE VESSEL WITH RESPECT TO LOSS OF OR DAMAGE TO PROPERTY BE MAINTAINABLE UNLESS SUIT SHALL BE COMMENCED (FILED) WITHIN ONE (1) YEAR AFTER THE TERMINATION OF THE VOYAGE AND PROCESS SERVED WITHIN ONE HUNDRED TWENTY (120) DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY, POSSESSION OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "virgin-voyages",
+      "name": "Virgin Voyages",
+      "slug": "virgin-voyages-cruise-injury-deadline",
+      "carrier": "Virgin Cruises Intermediate Limited",
+      "verificationStatus": "verified",
+      "source": {
+        "title": "Virgin Voyages Ticket Contract (guests resident outside the UK and EEA)",
+        "url": "https://www.virginvoyages.com/ticket-contract",
+        "pdfUrl": null,
+        "versionLabel": "November 10, 2026 (v.6.6)",
+        "versionDate": "2026-11-10",
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "browser",
+        "contentHint": "Page text is large and partly collapsed; the fetch tool read it, plain curl was not tested. Use Playwright if curl returns a shell page."
+      },
+      "flags": [
+        {
+          "code": "RESIDENCE_SPLIT",
+          "severity": "info",
+          "message": "This contract applies to guests whose primary country of residence is outside the UK and EEA. UK/EEA residents have separate booking terms that were not read."
+        },
+        {
+          "code": "MODIFY_WITHOUT_NOTICE",
+          "severity": "info",
+          "message": "The contract says the carrier may change terms with or without notice."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "Earlier bookings may be governed by earlier versions."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars delivered to the carrier's office at the address in Section 26 (Plantation, Florida per secondary source)"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "U.S. District Court, S.D. Florida, Miami Division; a court in Miami-Dade County if federal courts lack subject-matter jurisdiction",
+            "courts": [
+              "S.D. Fla. (Miami)"
+            ],
+            "fallback": "Miami-Dade County, FL court",
+            "conditions": null
+          },
+          "clauseRef": "Section 17.1",
+          "quote": "17.1. NO SUIT SHALL BE MAINTAINABLE AGAINST CARRIER OR THE VESSEL FOR DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY, OR DEATH OF THE GUEST, UNLESS WRITTEN NOTICE OF THE CLAIM WITH FULL PARTICULARS BE DELIVERED TO THE CARRIER AT ITS OFFICE AT THE ADDRESS IN SECTION 26 WITHIN SIX (6) MONTHS FROM THE DAY THAT THE EVENT THAT CAUSED SUCH DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH OF THE GUEST OCCURRED; AND IN NO EVENT SHALL ANY SUIT FOR ANY CAUSE AGAINST THE CARRIER OR THE VESSEL WITH RESPECT TO DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH BE MAINTAINABLE, UNLESS SUIT SHALL BE COMMENCED (FILED) WITHIN ONE (1) YEAR FROM THE DAY THAT THE EVENT THAT CAUSED THE DELAY, DETENTION, PERSONAL INJURY, ILLNESS, EMOTIONAL DISTRESS, MENTAL SUFFERING, PSYCHOLOGICAL INJURY OR DEATH OF THE GUEST OCCURRED, AND PROCESS SERVED WITHIN ONE HUNDRED TWENTY (120) DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY, POSSESSION OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": "Section 15.2.1",
+          "forumQuote": "15.2.1. IT IS AGREED BY AND BETWEEN THE GUEST AND CARRIER THAT ALL CLAIMS, DISPUTES AND MATTERS WHATSOEVER ARISING FROM PERSONAL INJURY, ILLNESS OR DEATH OF A PASSENGER SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE THE UNITED STATES DISTRICT COURT, SOUTHERN DISTRICT OF FLORIDA, MIAMI DIVISION. IF THE FEDERAL COURTS OF THE UNITED STATES LACK SUBJECT MATTER JURISDICTION OVER A CLAIM, DISPUTE OR MATTER RISING UNDER, ARISING OUT OF, OR RELATING TO THIS CONTRACT, SUCH CONTROVERSY SHALL BE LITIGATED, IF AT ALL, BEFORE A COURT LOCATED IN MIAMI-DADE COUNTY, FLORIDA, U.S.A. TO THE EXCLUSION OF THE COURTS OF ANY OTHER COUNTY, STATE, OR COUNTRY. GUEST AGREES TO WAIVE THE RIGHT TO A JURY TRIAL.",
+          "notes": []
+        },
+        "other": {
+          "scope": "Loss of or damage to property; other non-injury disputes are arbitrated under Section 15.2.2 (deadline not extracted)",
+          "notice": {
+            "unit": "days",
+            "value": 30,
+            "anchor": "cruise-termination"
+          },
+          "suit": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "cruise-termination"
+          },
+          "serviceDays": 120,
+          "resolution": "arbitration",
+          "forum": {
+            "summary": "Section 15.2.2 sends other disputes to arbitration; the 17.2 clock shown applies to property claims",
+            "courts": [],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "Section 17.2 (property claims)",
+          "quote": "17.2. NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER OR THE VESSEL UPON ANY CLAIM RELATING TO LOSS OF OR DAMAGE TO ANY PROPERTY UNLESS WRITTEN NOTICE OF THE CLAIM, WITH FULL PARTICULARS, SHALL BE DELIVERED TO THE CARRIER AT ITS OFFICE AT THE ADDRESS SET FORTH HEREIN WITHIN THIRTY (30) DAYS AFTER TERMINATION OF THE CRUISE TO WHICH THIS CONTRACT RELATES; AND IN NO EVENT SHALL ANY SUIT FOR ANY CAUSE AGAINST THE CARRIER OR THE VESSEL WITH RESPECT TO LOSS OF OR DAMAGE TO PROPERTY BE MAINTAINABLE UNLESS SUIT SHALL BE COMMENCED (FILED) WITHIN SIX (6) MONTHS AFTER THE TERMINATION OF THE CRUISE AND PROCESS SERVED WITHIN ONE HUNDRED TWENTY (120) DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY, POSSESSION OR COUNTRY TO THE CONTRARY.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "viking",
+      "name": "Viking",
+      "slug": "viking-cruise-injury-deadline",
+      "carrier": "Viking ocean and river carriers (operating office in Basel, Switzerland)",
+      "verificationStatus": "verified",
+      "source": {
+        "title": "Viking Passenger Ticket Contract",
+        "url": "https://www.vikingcruises.com/passengerticketcontract",
+        "pdfUrl": null,
+        "versionLabel": "Last Updated November 9, 2026",
+        "versionDate": "2026-11-09",
+        "verifiedAt": "2026-12-07",
+        "fetchMode": "curl",
+        "contentHint": "Older edition coded 210416 (likely April 2021, inferred from the filename) is still hosted at https://docs.vikingcruises.com/pdf/3-210416_PassengerTicketContract-US.pdf and names Los Angeles; do not use it"
+      },
+      "flags": [
+        {
+          "code": "FORUM_CHANGED",
+          "severity": "warn",
+          "message": "The current contract (Nov 9, 2026) selects the Civil Court of Basel-Stadt, Switzerland. The edition coded 210416 (likely April 2021) still hosted on docs.vikingcruises.com selects the C.D. California in Los Angeles. Law-firm pages disagree with each other. This is the clearest example of why versions must be dated."
+        },
+        {
+          "code": "OLD_PDF_STILL_LIVE",
+          "severity": "warn",
+          "message": "Do not source rules from docs.vikingcruises.com/pdf/3-210416_PassengerTicketContract-US.pdf."
+        },
+        {
+          "code": "MISSISSIPPI_RIVER",
+          "severity": "info",
+          "message": "Cruises on the Mississippi River use the General Maritime Law of the U.S. and the E.D. Louisiana (New Orleans)."
+        },
+        {
+          "code": "CONTRACT_BY_BOOKING",
+          "severity": "info",
+          "message": "Earlier bookings may be governed by earlier editions."
+        }
+      ],
+      "rules": {
+        "injury": {
+          "scope": null,
+          "notice": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "incident",
+            "delivery": "Written notice with full particulars delivered to Viking"
+          },
+          "suit": {
+            "unit": "years",
+            "value": 1,
+            "anchor": "incident"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "Civil Court of the Canton of Basel-Stadt (Zivilgericht Basel-Stadt), Switzerland, for all cruise tours except Mississippi River cruises; E.D. Louisiana (New Orleans) for Mississippi River cruises",
+            "courts": [
+              "Basel-Stadt Civil Court (Switzerland)"
+            ],
+            "fallback": null,
+            "conditions": "Mississippi River cruises: U.S. District Court, E.D. Louisiana in New Orleans; or an Orleans Parish court if federal courts lack jurisdiction."
+          },
+          "clauseRef": "Article 16 (time limits for claims)",
+          "quote": "CLAIMS FOR PERSONAL INJURY, ILLNESS OR DEATH. NO SUIT SHALL BE MAINTAINABLE AGAINST US FOR PERSONAL INJURY, ILLNESS OR DEATH OF ANY PASSENGER, AND ANY SUCH SUIT SHALL BE FORFEITED, UNLESS WRITTEN NOTICE OF THE CLAIM WITH FULL PARTICULARS SHALL BE DELIVERED TO US WITHIN SIX (6) MONTHS FROM THE DATE WHEN SUCH PERSONAL INJURY, ILLNESS OR DEATH OF THE PASSENGER OCCURRED; AND IN NO EVENT SHALL ANY SUIT AGAINST US WITH RESPECT TO PERSONAL INJURY, ILLNESS OR DEATH BE MAINTAINABLE, AND ANY SUCH SUIT SHALL BE FORFEITED, UNLESS SUIT SHALL BE COMMENCED IN THE FORUM DESIGNATED IN ARTICLE 17 WITHIN ONE (1) YEAR FROM THE DATE WHEN THE PERSONAL INJURY, ILLNESS OR DEATH OF THE PASSENGER OCCURRED AND SUCH SUIT IS SERVED WITHIN 120 DAYS OF FILING.",
+          "forumClauseRef": "Article 17(a)",
+          "forumQuote": "EXCEPT FOR CRUISE TOURS INVOLVING TRAVEL ON THE MISSISSIPPI RIVER, YOU AGREE THAT ANY DISPUTE WHATSOEVER IN CONNECTION WITH, RELATED TO, OR ARISING DIRECTLY OR INDIRECTLY FROM A CRUISE TOUR OR THIS PASSENGER TICKET CONTRACT SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE THE CIVIL COURT OF THE CANTON OF BASEL-STADT (ZIVILGERICHT BASEL-STADT), TO THE EXCLUSION OF THE COURTS OF ANY OTHER COUNTRY, STATE, CITY, MUNICIPALITY, COUNTY OR LOCALE. YOU CONSENT TO JURISDICTION AND WAIVE ANY OBJECTION THAT MAY BE AVAILABLE TO ANY SUCH ACTION BEING BROUGHT IN SUCH COURT. YOU AGREE THAT THE CHOICE OF LAW AND FORUM SELECTION PROVISION IN THIS PARAGRAPH APPLY NOT JUST TO DISPUTES IN WHICH WE ARE A PARTY, BUT TO LITIGATION IN WHICH ANY",
+          "notes": []
+        },
+        "other": {
+          "scope": "All claims other than personal injury, illness or death",
+          "notice": {
+            "unit": "days",
+            "value": 30,
+            "anchor": "cruise-tour-termination"
+          },
+          "suit": {
+            "unit": "months",
+            "value": 6,
+            "anchor": "cruise-tour-termination"
+          },
+          "serviceDays": 120,
+          "resolution": "court",
+          "forum": {
+            "summary": "Same forum as injury claims (Article 17)",
+            "courts": [
+              "Basel-Stadt Civil Court (Switzerland)"
+            ],
+            "fallback": null,
+            "conditions": null
+          },
+          "clauseRef": "Article 16 (all other claims)",
+          "quote": "ALL OTHER CLAIMS. NO SUIT SHALL BE MAINTAINABLE AGAINST US, AND ANY SUCH SUIT SHALL BE FORFEITED, FOR ANY CLAIM WHATSOEVER IN CONNECTION WITH, RELATED TO, OR ARISING DIRECTLY OR INDIRECTLY FROM A CRUISE TOUR OR THIS PASSENGER TICKET CONTRACT, OTHER THAN FOR PERSONAL INJURY, ILLNESS OR DEATH, UNLESS WRITTEN NOTICE OF THE CLAIM WITH FULL PARTICULARS SHALL BE DELIVERED TO US WITHIN THIRTY (30) DAYS AFTER TERMINATION OF THE CRUISE TOUR TO WHICH THE CLAIM RELATES; AND IN NO EVENT SHALL ANY SUIT BE MAINTAINABLE AGAINST US WITH RESPECT TO ANY CLAIM WHATSOEVER, OTHER THAN FOR PERSONAL INJURY, ILLNESS OR DEATH, AND ANY SUCH SUIT SHALL BE FORFEITED, UNLESS SUIT SHALL BE COMMENCED IN THE FORUM DESIGNATED IN ARTICLE 17 WITHIN SIX (6) MONTHS FROM THE DATE OF TERMINATION OF THE CRUISE TOUR TO WHICH THE CLAIM RELATES AND SUCH SUIT IS SERVED WITHIN 120 DAYS OF FILING.",
+          "forumClauseRef": null,
+          "forumQuote": null,
+          "notes": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-07",
+      "lineId": "all",
+      "type": "initial",
+      "summary": "Initial data set: ten cruise lines read from their published ticket contracts on 2026-12-07. MSC could not be read in its own text and is marked unverified-secondary. Celebrity, Carnival and Disney versions are undated.",
+      "sourceUrl": "https://www.carnival.com/about-carnival/legal-notice/ticket-contract",
+      "verifiedBy": "Research assistant, not an attorney",
+      "attorneyReviewed": false
+    }
+  ]
+}

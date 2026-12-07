@@ -1,0 +1,43 @@
+{
+  "carnival": {
+    "hash": "590cf48e01343776e7eb54d160463644549d5e7c2a071beca58a19fd269ac086",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "royal-caribbean": {
+    "hash": "9797ba4f20639a10ba33d578bf0d438033fb9193bdda63c72d5059853c0f5667",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "celebrity": {
+    "hash": "0c499fa8d5562a2e7e2ddf8df181a9cc7c426137d8939d7b50748819edb77457",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "ncl": {
+    "hash": "a0340b493af04ce0fe2bb7dd2d7205481f33148ad415382791fb2f134fb88aa2",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "princess": {
+    "hash": "91e4e04052f71012240029fe65a04def60d28ee6de8a428e8214c4afb649457d",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "holland-america": {
+    "hash": "4f309e676d05d56a798f5394a2d736147d8d08c96b65620d9014a1e91a340807",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "disney": {
+    "hash": "e7849d5684adf6e3b27c6b18ba68c6aa9b8c43bafa0e73bcd5cc924269485226",
+    "checkedAt": "2026-12-07",
+    "failures": 0
+  },
+  "viking": {
+    "hash": "c31698a2646cfc81635ba37d4441fcade05b7867dba310a5873849c18d0516ea",
+    "checkedAt": "2026-12-07",
+    "failures": 0,
+    "redirectedTo": "https://docs.vikingcruises.com/pdf/PassengerTicketContract.pdf"
+  }
+}

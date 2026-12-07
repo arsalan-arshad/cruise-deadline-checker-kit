@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cruise-lines.json",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "lines"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["dataVersion", "lastFullReview", "attorneyReviewed", "units", "anchors", "verificationStatusValues"],
+      "properties": {
+        "dataVersion": { "type": "string" },
+        "lastFullReview": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "attorneyReviewed": { "type": "boolean" },
+        "description": { "type": "string" },
+        "federalFloor": { "type": "string" },
+        "units": { "type": "object" },
+        "anchors": { "type": "object" },
+        "verificationStatusValues": { "type": "object" }
+      }
+    },
+    "lines": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/line" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "timing": {
+      "type": ["object", "null"],
+      "required": ["unit", "value", "anchor"],
+      "properties": {
+        "unit": { "enum": ["days", "months", "years"] },
+        "value": { "type": "integer", "minimum": 1 },
+        "anchor": { "enum": ["incident", "disembarkation", "cruise-termination", "scheduled-termination", "claim-arose", "cause-arose", "voyage-termination", "cruise-tour-termination"] },
+        "delivery": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "forum": {
+      "type": "object",
+      "required": ["summary", "courts"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "courts": { "type": "array", "items": { "type": "string" } },
+        "fallback": { "type": ["string", "null"] },
+        "conditions": { "type": ["string", "null"] }
+      }
+    },
+    "rule": {
+      "type": ["object", "null"],
+      "required": ["notice", "suit", "serviceDays", "resolution", "forum", "clauseRef", "quote"],
+      "properties": {
+        "scope": { "type": ["string", "null"] },
+        "notice": { "$ref": "#/$defs/timing" },
+        "suit": { "$ref": "#/$defs/timing" },
+        "serviceDays": { "type": ["integer", "null"] },
+        "resolution": { "enum": ["court", "arbitration", "court-or-arbitration", "unknown"] },
+        "forum": { "$ref": "#/$defs/forum" },
+        "clauseRef": { "type": "string" },
+        "quote": { "type": ["string", "null"] },
+        "forumClauseRef": { "type": ["string", "null"] },
+        "forumQuote": { "type": ["string", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "name", "slug", "carrier", "verificationStatus", "source", "flags", "rules"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "carrier": { "type": "string" },
+        "verificationStatus": { "enum": ["verified", "verified-undated", "verified-partial", "unverified-secondary"] },
+        "source": {
+          "type": "object",
+          "required": ["title", "url", "versionLabel", "versionDate", "verifiedAt", "fetchMode"],
+          "properties": {
+            "title": { "type": "string" },
+            "url": { "type": "string", "pattern": "^https://" },
+            "pdfUrl": { "type": ["string", "null"] },
+            "versionLabel": { "type": "string" },
+            "versionDate": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+            "verifiedAt": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+            "fetchMode": { "enum": ["curl", "browser", "manual"] },
+            "contentHint": { "type": "string" },
+            "watch": { "type": "object", "properties": { "startMarker": { "type": "string" }, "endMarker": { "type": "string" } } }
+          }
+        },
+        "secondarySources": { "type": "array", "items": { "type": "object", "required": ["title", "url"] } },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "severity", "message"],
+            "properties": { "code": { "type": "string" }, "severity": { "enum": ["info", "warn", "block"] }, "message": { "type": "string" } }
+          }
+        },
+        "rules": {
+          "type": "object",
+          "required": ["injury", "other"],
+          "properties": { "injury": { "$ref": "#/$defs/rule" }, "other": { "$ref": "#/$defs/rule" } }
+        }
+      }
+    }
+  }
+}
