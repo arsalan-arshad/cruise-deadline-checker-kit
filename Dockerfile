@@ -1,9 +1,13 @@
 # Static Next.js export → served on Railway.
-# Requires package.json from BUILD_STEPS Step 0 (create-next-app + kit copy).
 # Build produces `out/` via next.config `output: "export"`.
+# Do not use `serve -s` (SPA mode): it rewrites all paths to index.html and breaks line pages.
 
 FROM node:20-bookworm-slim AS build
 WORKDIR /app
+
+# Railway injects service variables at build time; declare ARG so Docker layers can see them.
+ARG NEXT_PUBLIC_SITE_URL=https://example.com
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 
 COPY package.json package-lock.json* ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
@@ -27,5 +31,5 @@ COPY --from=build --chown=appuser:appuser /app/out ./out
 USER appuser
 EXPOSE 3000
 
-# Railway injects PORT; bind all interfaces.
-CMD ["sh", "-c", "serve -s out -l tcp://0.0.0.0:${PORT}"]
+# Serve static files as real paths (directories with index.html). No SPA fallback.
+CMD ["sh", "-c", "serve out -l tcp://0.0.0.0:${PORT}"]

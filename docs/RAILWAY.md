@@ -13,7 +13,7 @@ No API routes, no server actions, no database in MVP. Incident dates never leave
 | File | Role |
 |---|---|
 | `railway.toml` | Dockerfile builder + health check on `/` |
-| `Dockerfile` | Multi-stage build → static `out/` → `serve` |
+| `Dockerfile` | Multi-stage build → static `out/` → `serve` (no `-s` SPA rewrite) |
 | `.dockerignore` | Keep the image small; exclude reports/secrets |
 | `.env.example` | Documents `PORT` only for MVP |
 
@@ -47,5 +47,7 @@ docker run --rm -p 3000:3000 -e PORT=3000 cruise-deadline-checker
 ## Notes
 
 - Health check path is `/` (home/checker page once built).
+- Set service variable `NEXT_PUBLIC_SITE_URL` to the public `https://…` origin (no trailing slash) so canonicals, sitemap, and JSON-LD match the live host. Redeploy after changing it.
+- The Dockerfile must **not** use `serve -s` (SPA fallback); that rewrote every path to `/` and broke line pages.
 - Contract watcher stays on GitHub Actions (weekly); it is not a Railway worker in MVP.
 - If a later phase adds alert sign-up or a DB, add Railway services then — still no incident-date storage.
