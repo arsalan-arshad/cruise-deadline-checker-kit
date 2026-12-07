@@ -8,6 +8,10 @@ export function absoluteUrl(path: string): string {
   const base = getSiteUrl();
   if (!path || path === "/") return `${base}/`;
   const normalized = path.startsWith("/") ? path : `/${path}`;
+  // Static files must not get a trailing slash (serve/CF would 404).
+  if (/\.[a-z0-9]+$/i.test(normalized)) {
+    return `${base}${normalized}`;
+  }
   const withSlash = normalized.endsWith("/") ? normalized : `${normalized}/`;
   return `${base}${withSlash}`;
 }
