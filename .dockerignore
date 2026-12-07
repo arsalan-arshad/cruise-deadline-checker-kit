@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.git
+.github
+.cursor
+.DS_Store
+.env
+.env.*
+!.env.example
+data/snapshots/report.json
+data/snapshots/report.md
+coverage
+*.log
+outreach
+docs/LAUNCH.md

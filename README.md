@@ -54,6 +54,10 @@ docs/LAUNCH.md                    Where to share it, what to post, rules to resp
 - Run the contract watcher once via GitHub Actions (Settings → Actions → Workflow permissions: read and write).
 - Get a Florida ethics lawyer's view before any lead passes to a lawyer or any lawyer pays anything.
 
+## Hosting
+
+Deploy the static export on **Railway** (`Dockerfile` + `railway.toml`). See `docs/RAILWAY.md`. Do not add another host unless the owner asks. Deploy needs a Railway API token; never commit it.
+
 ## Commands (after the app is scaffolded)
 
 ```
