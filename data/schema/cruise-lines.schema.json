@@ -90,8 +90,13 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["code", "severity", "message"],
-            "properties": { "code": { "type": "string" }, "severity": { "enum": ["info", "warn", "block"] }, "message": { "type": "string" } }
+            "required": ["code", "severity", "message", "publicMessage"],
+            "properties": {
+              "code": { "type": "string" },
+              "severity": { "enum": ["info", "warn", "block"] },
+              "message": { "type": "string", "description": "Internal note for editors; never shown to visitors." },
+              "publicMessage": { "type": "string", "description": "Plain-English note rendered on the site." }
+            }
           }
         },
         "rules": {

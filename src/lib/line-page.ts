@@ -1,4 +1,4 @@
-import type { Line, Rule, Timing } from "./types";
+import type { Line, Rule, Timing, VerificationStatus } from "./types";
 
 function unitWord(unit: Timing["unit"], value: number): string {
   if (unit === "days") return value === 1 ? "day" : "days";
@@ -11,9 +11,19 @@ export function formatTiming(timing: Timing | null): string {
   return `${timing.value} ${unitWord(timing.unit, timing.value)} after ${timing.anchor}`;
 }
 
-export function formatService(serviceDays: number | null): string {
-  if (serviceDays === null) return "Not stated in the extracted rule";
-  return `${serviceDays} days after filing`;
+export const SERVICE_NOT_STATED =
+  "This contract's injury clause does not state a time limit for serving the lawsuit.";
+
+export const SERVICE_NOT_VERIFIED =
+  "Service-of-process time limit not verified in the contract.";
+
+export function formatService(
+  serviceDays: number | null,
+  verificationStatus?: VerificationStatus,
+): string {
+  if (serviceDays !== null) return `${serviceDays} days after filing`;
+  if (verificationStatus === "unverified-secondary") return SERVICE_NOT_VERIFIED;
+  return SERVICE_NOT_STATED;
 }
 
 export type LineFaq = {
@@ -21,7 +31,11 @@ export type LineFaq = {
   answer: string;
 };
 
-/** FAQ copy built only from fields already in the line data. */
+/**
+ * FAQ copy built only from fields already in the line data.
+ * Notice FAQ uses the notice/time-limits quote; suit FAQ uses suit timing
+ * only (does not repeat the notice clause); court FAQ uses forumQuote.
+ */
 export function buildLineFaqs(line: Line): LineFaq[] {
   const rule: Rule = line.rules.injury;
   const noticeText = rule.notice
@@ -30,10 +44,9 @@ export function buildLineFaqs(line: Line): LineFaq[] {
       }`
     : "Notice timing was not extracted from the contract. Check your ticket contract.";
 
+  // Suit FAQ must not re-paste the notice-led combined quote.
   const suitText = rule.suit
-    ? `${formatTiming(rule.suit)}${rule.clauseRef ? ` (${rule.clauseRef})` : ""}${
-        rule.quote ? `. The contract text says: "${rule.quote}"` : ""
-      }`
+    ? `${formatTiming(rule.suit)}${rule.clauseRef ? ` (${rule.clauseRef})` : ""}`
     : "Suit-filing timing was not extracted from the contract. Check your ticket contract.";
 
   const courtText = rule.forumQuote

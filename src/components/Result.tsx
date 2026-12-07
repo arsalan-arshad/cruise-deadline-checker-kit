@@ -7,6 +7,7 @@ import {
 } from "@/content/disclaimer";
 import type { ComputedRule } from "@/lib/deadlines";
 import { claimTypeLabel } from "@/lib/format";
+import { formatService } from "@/lib/line-page";
 import type { Line } from "@/lib/types";
 
 const NULL_DEADLINE_DISPLAY = "Not extracted. Check your ticket contract.";
@@ -53,7 +54,7 @@ export function Result({
     }
     if (showStatusWarning) {
       for (const flag of warnFlags) {
-        parts.push(flag.message);
+        parts.push(flag.publicMessage);
       }
     }
     if (bookingWarning) {
@@ -70,11 +71,13 @@ export function Result({
       parts.push(
         `Suit filing: ${computed.suit.date ?? NULL_DEADLINE_DISPLAY} (${computed.suit.date ? computed.suit.label : "not extracted"})`,
       );
-      if (computed.serviceDays !== null) {
-        parts.push(
-          `Service of process: within ${computed.serviceDays} days after filing`,
-        );
-      }
+      parts.push(
+        `Service of process: ${
+          computed.serviceDays !== null
+            ? `within ${computed.serviceDays} days after filing`
+            : formatService(null, line.verificationStatus)
+        }`,
+      );
       if (rule.resolution === "arbitration") {
         parts.push(`Resolution: arbitration. ${rule.forum.summary}`);
       } else {
@@ -117,7 +120,7 @@ export function Result({
               key={flag.code}
               className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
             >
-              {flag.message}
+              {flag.publicMessage}
             </p>
           ))
         : null}
@@ -177,7 +180,11 @@ export function Result({
                 and the defendant served within {computed.serviceDays} days after
                 filing
               </p>
-            ) : null}
+            ) : (
+              <p className="text-sm text-slate-700">
+                {formatService(null, line.verificationStatus)}
+              </p>
+            )}
           </div>
 
           <div className="space-y-2 rounded-md border border-slate-200 p-4">
