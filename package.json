@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:data": "node scripts/validate-data.mjs",
+    "watch": "node scripts/contract-watch.mjs",
     "prebuild": "npm run validate:data"
   },
   "dependencies": {

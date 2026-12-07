@@ -31,7 +31,7 @@ export default function ChangesPage() {
   const entries = changelog.entries as ChangelogEntry[];
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+    <main id="main-content" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
       <JsonLd
         data={changesItemListJsonLd(
           entries.map((entry) => ({

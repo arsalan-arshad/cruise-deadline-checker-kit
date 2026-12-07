@@ -62,7 +62,10 @@ export default async function CruiseLinePage({ params }: PageProps) {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+    <main
+      id="main-content"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12"
+    >
       <JsonLd data={linePageJsonLd(line)} />
       <Breadcrumbs
         items={[
@@ -98,7 +101,8 @@ export default async function CruiseLinePage({ params }: PageProps) {
         <h2 id="summary-heading" className="text-lg font-semibold text-slate-900">
           What the contract text says (injury claims)
         </h2>
-        <table className="w-full border-collapse text-left text-sm text-slate-800">
+        <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[18rem] border-collapse text-left text-sm text-slate-800">
           <tbody>
             <tr className="border-b border-slate-200">
               <th scope="row" className="py-2 pr-4 font-medium">
@@ -132,6 +136,7 @@ export default async function CruiseLinePage({ params }: PageProps) {
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section aria-labelledby="clause-heading" className="space-y-3">
@@ -205,19 +210,34 @@ export default async function CruiseLinePage({ params }: PageProps) {
       </section>
 
       <nav className="flex flex-wrap gap-3 text-sm text-slate-700">
-        <Link href="/" className="underline">
+        <Link
+          href="/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           Back to checker
         </Link>
-        <Link href="/guides/why-6-months-and-1-year/" className="underline">
+        <Link
+          href="/guides/why-6-months-and-1-year/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           Why six months and one year
         </Link>
-        <Link href="/guides/cruise-forum-selection-clause/" className="underline">
+        <Link
+          href="/guides/cruise-forum-selection-clause/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           Forum selection clauses
         </Link>
-        <Link href="/guides/how-written-notice-is-sent/" className="underline">
+        <Link
+          href="/guides/how-written-notice-is-sent/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           How written notice is sent
         </Link>
-        <Link href="/changes/" className="underline">
+        <Link
+          href="/changes/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           Change log
         </Link>
       </nav>

@@ -2,12 +2,12 @@
 
 Free, US-wide static Next.js app that shows written-notice and suit-filing deadlines from cruise ticket contracts. Research snapshot, not legal advice, and not attorney-reviewed.
 
-Scaffold status: **BUILD_STEPS 0–3** are in the repo (Next.js App Router + Tailwind, static export, types/data loaders, hand-written UTC date math + Vitest). Continue from Step 4 in `docs/BUILD_STEPS.md`.
+Status: **BUILD_STEPS 0–10** are in the repo (static export app, SEO, a11y/privacy pass, contract watcher docs). Continue from Step 11 in `docs/BUILD_STEPS.md` only if you need a second host; Railway is already the primary deploy path.
 
 ## Start here
 
-1. Read `AGENTS.md`, `docs/PRD.md`, and `docs/BUILD_STEPS.md` (from Step 4 onward).
-2. In Cursor, paste the remaining prompts from `BUILD_STEPS.md` one at a time. The agent reads `AGENTS.md` and `.cursor/rules/project.mdc` automatically.
+1. Read `AGENTS.md`, `docs/PRD.md`, and `docs/BUILD_STEPS.md`.
+2. In Cursor, paste remaining prompts from `BUILD_STEPS.md` one at a time. The agent reads `AGENTS.md` and `.cursor/rules/project.mdc` automatically.
 3. Before launch, finish the "Before you launch" list below.
 4. Use `docs/LAUNCH.md` for where to share it. Nothing in this kit posts or emails anything.
 
@@ -28,9 +28,11 @@ docs/PRD.md                       Users, screens, flows, acceptance criteria
 docs/DATA.md                      Schema, date math, test vectors
 docs/LEGAL.md                     Disclaimer copy, Florida Bar guardrails, what not to monetize
 docs/MONITORING.md                How the watcher works and the review procedure
+docs/PRIVACY_A11Y.md              Manual DevTools privacy + a11y checklist
 docs/SEO.md                       Page plan, keyword hypotheses, JSON-LD
 docs/BUILD_STEPS.md               Ordered prompts for Cursor
 docs/LAUNCH.md                    Where to share it, what to post, rules to respect, outreach email
+docs/RAILWAY.md                   Railway static hosting notes
 ```
 
 ## Data status on 2026-12-07
@@ -60,10 +62,49 @@ docs/LAUNCH.md                    Where to share it, what to post, rules to resp
 
 Deploy the static export on **Railway** (`Dockerfile` + `railway.toml`). See `docs/RAILWAY.md`. Do not add another host unless the owner asks. Deploy needs a Railway API token; never commit it.
 
-## Commands (after the app is scaffolded)
+## Contract watcher
+
+The weekly GitHub Action (`.github/workflows/contract-watch.yml`) and `scripts/contract-watch.mjs` detect ticket-contract page changes. They **never** edit `data/cruise-lines.json`. Full design: `docs/MONITORING.md`.
+
+Confirmed workflow behaviour (do not change lightly):
+
+1. Runs `node scripts/validate-data.mjs` first.
+2. Fetches curl-mode contracts, updates digests under `data/snapshots/` (committed baselines), never the rules JSON.
+3. Permissions: `contents: write` (snapshot commits) and `issues: write` (review issues).
+4. Opens a `contract-change` issue when something needs a human; monthly `manual-check` for MSC and Virgin Voyages.
+
+### Run locally
+
+```
+npm run watch
+# same as: node scripts/contract-watch.mjs
+```
+
+Needs Node 20+ and `pdftotext` (poppler) for PDF sources. Writes `data/snapshots/report.md` (and may refresh snapshot text/hashes). Review the report; do not commit snapshot churn unless you intend a baseline refresh.
+
+### Review procedure when an issue opens
+
+Copied from `docs/MONITORING.md`:
+
+1. Open the contract in a browser. Read the notice, suit, service and forum clauses.
+2. If nothing relevant changed (typo, formatting): note it in the issue and close it.
+3. If a rule changed: edit `data/cruise-lines.json` (see `docs/DATA.md` section 5), set `verifiedAt` to today, update `versionLabel`/`versionDate`, run `node scripts/validate-data.mjs`, add a `data/changelog.json` entry, deploy.
+4. Until the human has updated the data, the site should show a banner "This contract may have changed; verify with the source." Use a flag with code `CHANGE_DETECTED` set by hand when you open the issue.
+5. Post the change on the site's change-log page. Contract changes are good content and good backlinks (see `docs/SEO.md`).
+
+### Turn on GitHub Actions
+
+1. Settings → Actions → General → Workflow permissions: **Read and write permissions**.
+2. Actions → contract-watch → **Run workflow** once to confirm it passes (baselines already exist, so expect no issue on a quiet first run).
+
+## Privacy and accessibility
+
+Incident date and claim type stay in browser memory only. See `docs/PRIVACY_A11Y.md` for the manual DevTools checklist and a11y notes. Automated guards: `src/lib/privacy.test.ts`, `src/components/Checker.test.tsx`.
+
+## Commands
 
 ```
 node scripts/validate-data.mjs     # data check
-node scripts/contract-watch.mjs    # run the watcher locally (writes data/snapshots/report.md)
+npm run watch                      # contract watcher locally
 npm run lint && npm run typecheck && npm test && npm run build
 ```
