@@ -1,11 +1,13 @@
-# Cruise Claim Deadline Checker: starter kit
+# Cruise Claim Deadline Checker
 
-A ready-to-drop folder for building a free, US-wide "cruise claim deadline checker" in Cursor. Built 2026-12-07 from contract text read that day. Research snapshot, not legal advice, and not attorney-reviewed.
+Free, US-wide static Next.js app that shows written-notice and suit-filing deadlines from cruise ticket contracts. Research snapshot, not legal advice, and not attorney-reviewed.
+
+Scaffold status: **BUILD_STEPS 0–3** are in the repo (Next.js App Router + Tailwind, static export, types/data loaders, hand-written UTC date math + Vitest). Continue from Step 4 in `docs/BUILD_STEPS.md`.
 
 ## Start here
 
-1. Read `docs/BUILD_STEPS.md`. Do Step 0 in a terminal: create the Next.js app, copy this kit's contents (including the hidden `.cursor` and `.github` folders) into it, commit, open in Cursor.
-2. In Cursor, paste the prompts from `BUILD_STEPS.md` one at a time, in order. The agent reads `AGENTS.md` and `.cursor/rules/project.mdc` automatically.
+1. Read `AGENTS.md`, `docs/PRD.md`, and `docs/BUILD_STEPS.md` (from Step 4 onward).
+2. In Cursor, paste the remaining prompts from `BUILD_STEPS.md` one at a time. The agent reads `AGENTS.md` and `.cursor/rules/project.mdc` automatically.
 3. Before launch, finish the "Before you launch" list below.
 4. Use `docs/LAUNCH.md` for where to share it. Nothing in this kit posts or emails anything.
 
