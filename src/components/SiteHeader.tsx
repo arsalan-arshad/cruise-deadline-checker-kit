@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const NAV = [
@@ -14,9 +15,17 @@ export function SiteHeader() {
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-6 py-4">
         <Link
           href="/"
-          className="text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+          className="flex items-center gap-2 text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
         >
-          Cruise Claim Deadline Checker
+          <Image
+            src="/icons/mark-32.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-sm"
+            unoptimized
+          />
+          <span>Cruise Claim Deadline Checker</span>
         </Link>
         <nav aria-label="Primary" className="flex flex-wrap gap-3 text-sm">
           {NAV.map((item) => (

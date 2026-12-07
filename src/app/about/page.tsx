@@ -116,11 +116,40 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-2 text-sm leading-6 text-slate-700">
+        <h2 className="text-lg font-semibold text-slate-900">Operator</h2>
+        <p>
+          Built and operated by{" "}
+          <a
+            href="https://arsalandev.studio"
+            className="underline"
+            rel="noopener noreferrer"
+          >
+            ArsalanDev
+          </a>{" "}
+          (
+          <a
+            href="https://arsalandev.studio"
+            className="underline"
+            rel="noopener noreferrer"
+          >
+            arsalandev.studio
+          </a>
+          ). Contact:{" "}
+          <a href="mailto:contact@arsalandev.studio" className="underline">
+            contact@arsalandev.studio
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-2 text-sm leading-6 text-slate-700">
         <h2 className="text-lg font-semibold text-slate-900">Corrections</h2>
         <p>
           If you find an error in a quote or number, email{" "}
-          <span className="font-medium">[corrections email TBD]</span>. Fixes
-          are logged in the{" "}
+          <a href="mailto:contact@arsalandev.studio" className="underline">
+            contact@arsalandev.studio
+          </a>
+          . Fixes are logged in the{" "}
           <Link href="/changes/" className="underline">
             change log
           </Link>
