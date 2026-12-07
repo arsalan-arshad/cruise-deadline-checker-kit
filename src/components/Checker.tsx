@@ -88,6 +88,7 @@ export function Checker({ lineId }: CheckerProps) {
     }
 
     // Single date field (PRD): use the entered date for whichever anchors the rule uses.
+    // Incident date / claim type stay in React state only — never URL, storage, or network.
     const computed = computeRule(rule, {
       incidentDate: eventDate,
       cruiseEndDate: eventDate,
@@ -108,13 +109,31 @@ export function Checker({ lineId }: CheckerProps) {
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+      <noscript>
+        <p className="rounded-md border border-slate-300 bg-slate-50 p-3 text-sm text-slate-800">
+          The date calculator needs JavaScript in your browser. Cruise-line
+          pages above still show the contract text without it.
+        </p>
+      </noscript>
+      {/*
+        method="post" so a no-JS submit never puts the incident date or claim
+        type into the URL query string (HTML forms default to GET).
+      */}
+      <form
+        className="flex flex-col gap-5"
+        onSubmit={onSubmit}
+        method="post"
+        action="#"
+        autoComplete="off"
+        noValidate
+      >
         <div className="flex flex-col gap-2">
           <label htmlFor="cruise-line" className="text-sm font-medium text-slate-900">
             Cruise line
           </label>
           <select
             id="cruise-line"
+            name="cruise-line"
             className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
             value={selectedLine?.id ?? ""}
             onChange={(e) => {
@@ -170,9 +189,11 @@ export function Checker({ lineId }: CheckerProps) {
           </label>
           <input
             id="event-date"
+            name="event-date"
             type="date"
             max={today}
             value={eventDate}
+            aria-describedby="event-date-help"
             onChange={(e) => {
               setEventDate(e.target.value);
               setSubmitted(null);
@@ -180,7 +201,7 @@ export function Checker({ lineId }: CheckerProps) {
             className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
             required
           />
-          <p className="text-xs text-slate-600">
+          <p id="event-date-help" className="text-xs text-slate-600">
             The date of the injury or event. For non-injury claims some contracts
             count from the end of the cruise; the label above changes when that
             applies.
@@ -192,12 +213,13 @@ export function Checker({ lineId }: CheckerProps) {
             type="button"
             className="text-sm font-medium text-slate-900 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
             aria-expanded={bookingOpen}
+            aria-controls="booking-details"
             onClick={() => setBookingOpen((open) => !open)}
           >
             Booking details (optional)
           </button>
           {bookingOpen ? (
-            <div className="mt-3 flex flex-col gap-2">
+            <div id="booking-details" className="mt-3 flex flex-col gap-2">
               <label
                 htmlFor="booking-date"
                 className="text-sm font-medium text-slate-900"
@@ -206,16 +228,18 @@ export function Checker({ lineId }: CheckerProps) {
               </label>
               <input
                 id="booking-date"
+                name="booking-date"
                 type="date"
                 max={today}
                 value={bookingDate}
+                aria-describedby="booking-date-help"
                 onChange={(e) => {
                   setBookingDate(e.target.value);
                   setSubmitted(null);
                 }}
                 className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
               />
-              <p className="text-xs text-slate-600">
+              <p id="booking-date-help" className="text-xs text-slate-600">
                 Older bookings can be governed by an older contract. This page
                 shows the current one.
               </p>

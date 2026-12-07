@@ -24,7 +24,10 @@ export default function Home() {
   const lines = getLines();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-12">
+    <main
+      id="main-content"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-12"
+    >
       <JsonLd data={homeWebApplicationJsonLd()} />
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
@@ -82,14 +85,17 @@ export default function Home() {
         <h2 className="text-lg font-semibold text-slate-900">Guides</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <Link href="/guides/why-6-months-and-1-year/" className="underline">
+            <Link
+              href="/guides/why-6-months-and-1-year/"
+              className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+            >
               Why contracts use six months and one year
             </Link>
           </li>
           <li>
             <Link
               href="/guides/cruise-forum-selection-clause/"
-              className="underline"
+              className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
             >
               What a cruise forum selection clause is
             </Link>
@@ -97,7 +103,7 @@ export default function Home() {
           <li>
             <Link
               href="/guides/how-written-notice-is-sent/"
-              className="underline"
+              className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
             >
               How written notice is usually sent
             </Link>

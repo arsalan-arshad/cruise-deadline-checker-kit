@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function LegalPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+    <main id="main-content" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Legal" }]} />
       <h1 className="text-3xl font-semibold text-slate-900">Legal</h1>
 

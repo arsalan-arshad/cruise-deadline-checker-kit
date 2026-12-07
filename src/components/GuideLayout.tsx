@@ -9,7 +9,7 @@ type GuideLayoutProps = {
 
 export function GuideLayout({ title, children }: GuideLayoutProps) {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+    <main id="main-content" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
       <Breadcrumbs
         items={[
           { href: "/", label: "Home" },
@@ -21,7 +21,10 @@ export function GuideLayout({ title, children }: GuideLayoutProps) {
       <div className="space-y-4 text-sm leading-6 text-slate-800">{children}</div>
       <Disclaimer />
       <p className="text-sm text-slate-700">
-        <Link href="/" className="underline">
+        <Link
+          href="/"
+          className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
           Open the deadline checker
         </Link>
       </p>

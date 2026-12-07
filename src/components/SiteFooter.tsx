@@ -37,16 +37,28 @@ export function SiteFooter() {
           .
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-3">
-          <Link href="/about/" className="underline">
+          <Link
+            href="/about/"
+            className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+          >
             About
           </Link>
-          <Link href="/legal/" className="underline">
+          <Link
+            href="/legal/"
+            className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+          >
             Legal
           </Link>
-          <Link href="/changes/" className="underline">
+          <Link
+            href="/changes/"
+            className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+          >
             Changes
           </Link>
-          <Link href="/guides/why-6-months-and-1-year/" className="underline">
+          <Link
+            href="/guides/why-6-months-and-1-year/"
+            className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+          >
             Guides
           </Link>
         </nav>

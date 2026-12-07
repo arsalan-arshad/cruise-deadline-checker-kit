@@ -96,7 +96,9 @@ export function Result({
     <section
       className="flex flex-col gap-4"
       aria-live="polite"
+      aria-atomic="false"
       aria-label="Deadline result"
+      tabIndex={-1}
     >
       <header className="space-y-1">
         <h2 className="text-xl font-semibold text-slate-900">{line.name}</h2>
@@ -225,7 +227,7 @@ export function Result({
               </p>
             )}
             <a
-              className="text-sm font-medium text-slate-900 underline"
+              className="text-sm font-medium text-slate-900 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
               href={line.source.url}
               target="_blank"
               rel="noopener noreferrer"
