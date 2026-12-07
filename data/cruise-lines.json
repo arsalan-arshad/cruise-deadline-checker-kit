@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "meta": {
-    "dataVersion": "2026-12-07.1",
+    "dataVersion": "2026-12-07.2",
     "lastFullReview": "2026-12-07",
     "attorneyReviewed": false,
     "description": "Notice, suit-filing, service and forum rules from each cruise line's published passenger ticket contract. Research snapshot, not legal advice. Re-verify every entry before launch and on every contract change.",
@@ -53,12 +53,14 @@
         {
           "code": "VERSION_UNDATED",
           "severity": "warn",
-          "message": "The ticket contract page shows no version date (the 7/14/2025 and 6/26/2025 dates on the page belong to the privacy notices). Record the fetch date and hash instead."
+          "message": "The ticket contract page shows no version date (the 7/14/2025 and 6/26/2025 dates on the page belong to the privacy notices). Record the fetch date and hash instead.",
+          "publicMessage": "Carnival's contract page shows no version date. We show the date we last checked it."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "The contract in force at the time of booking may differ from the current page."
+          "message": "The contract in force at the time of booking may differ from the current page.",
+          "publicMessage": "The contract in force at the time of booking may differ from the version shown here."
         }
       ],
       "rules": {
@@ -116,7 +118,7 @@
             "conditions": "Clause 14(d): disputes with damages under $8,000 go to Miami-Dade small claims court."
           },
           "clauseRef": "Clause 14(b)",
-          "quote": "(b) Carnival shall not be liable for any claims whatsoever, other than for personal injury, illness or death of the Guest, unless full particulars in writing are given to Carnival within 30 days after the Guest is landed from the Vessel or in the case the Voyage is abandoned, within 30 days thereafter. Legal proceedings to recover on any claim whatsoever other than for personal injury, illness or death shall not be maintainable unless commenced within six months after the date Guest is landed from the Vessel or in the case the Voyage is abandoned, within six months thereafter, and unless served upon Carnival within 120 days after commencement. Guest expressly waives all other potentially applicable state or federal limitation periods for claims which include, but are not limited to, allegations concerning any and all civil rights, the Americans With Disabilities Act (ADA), trade [...]",
+          "quote": "(b) Carnival shall not be liable for any claims whatsoever, other than for personal injury, illness or death of the Guest, unless full particulars in writing are given to Carnival within 30 days after the Guest is landed from the Vessel or in the case the Voyage is abandoned, within 30 days thereafter. Legal proceedings to recover on any claim whatsoever other than for personal injury, illness or death shall not be maintainable unless commenced within six months after the date Guest is landed from the Vessel or in the case the Voyage is abandoned, within six months thereafter, and unless served upon Carnival within 120 days after commencement. Guest expressly waives all other potentially applicable state or federal limitation periods for claims which include, but are not limited to, allegations concerning any and all civil rights, the Americans With Disabilities Act (ADA)",
           "forumClauseRef": null,
           "forumQuote": null,
           "notes": [
@@ -145,17 +147,20 @@
         {
           "code": "VERSION_MONTH_ONLY",
           "severity": "info",
-          "message": "Version shown only as the footer code R(US)OCT2026 (October 2026); no day-level date."
+          "message": "Version shown only as the footer code R(US)OCT2026 (October 2026); no day-level date.",
+          "publicMessage": "The version is shown only as a month code (October 2026), not a full calendar date."
         },
         {
           "code": "TWO_CLAUSES",
           "severity": "info",
-          "message": "The page has two sets of notice addresses (international and U.S.). The U.S. rule is used here."
+          "message": "The page has two sets of notice addresses (international and U.S.). The U.S. rule is used here.",
+          "publicMessage": "The contract page lists two sets of notice addresses. This page uses the U.S. rule."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "Bookings made before the current version may be governed by an earlier contract."
+          "message": "Bookings made before the current version may be governed by an earlier contract.",
+          "publicMessage": "Bookings made before the current version may be governed by an earlier contract."
         }
       ],
       "rules": {
@@ -185,7 +190,7 @@
           "clauseRef": "Section 10.b(ii)(A)",
           "quote": "(A) FOR PERSONAL INJURY/ILLNESS/DEATH CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER, THE VESSEL OR THE TRANSPORT FOR PERSONAL INJURY, ILLNESS OR DEATH OF ANY GUEST UNLESS WRITTEN NOTICE OF THE CLAIM, WITH FULL PARTICULARS, IS DELIVERED TO THE CARRIER AT THE FOLLOWING ADDRESS, C/O ROYAL CARIBBEAN CRUISES LTD., 1050 CARIBBEAN WAY, MIAMI, FL 33132 OR VIA EMAIL TO guestclaims@rccl.com, WITHIN SIX (6) MONTHS FROM THE DATE OF THE INJURY, ILLNESS OR DEATH AND SUIT IS COMMENCED (FILED) WITHIN ONE (1) YEAR FROM THE DATE OF SUCH INJURY, ILLNESS OR DEATH AND PROCESS SERVED WITHIN 120 DAYS AFTER FILING, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY OR COUNTRY TO THE CONTRARY.",
           "forumClauseRef": "Section 10.b(i)",
-          "forumQuote": "(i) FORUM SELECTION: EXCEPT AS PROVIDED IN SECTION 10.c. BELOW, ALL DISPUTES, CLAIMS OR OTHER MATTER OF ANY DESCRIPTION ARISING OUT OF, IN CONNECTION WITH OR IN ANY WAY RELATED OR INCIDENT TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT (INCLUDING A CLAIM FOR PERSONAL INJURY, ILLNESS OR DEATH OF A GUEST) MUST BE LITIGATED, IF AT ALL, IN AND BEFORE THE COURTS OF ENGLAND AND WALES, TO THE EXCLUSION OF ALL OTHER COURTS OR TRIBUNALS. GUEST HEREBY CONSENTS TO JURISDICTION AND WAIVES ANY VENUE OR OTHER OBJECTION THAT GUEST MAY HAVE TO ANY SUCH ACTION OR PROCEEDING BEING BROUGHT IN THE COURTS OF ENGLAND AND WALES. (ii) GOVERNING LAW: THIS AGREEMENT AND ALL DISPUTES OR CLAIMS WHATSOEVER BY GUEST ARISING FROM OR RELATED TO THIS AGREEMENT SHALL IN ALL RESPECTS, AND WITHOUT REGARD TO CONFLICT OF LAW PRINCIPLES, BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH ENGLISH LAW. FOR THE [...]",
+          "forumQuote": "(i) FORUM SELECTION: EXCEPT AS PROVIDED IN SECTION 10.c. BELOW, ALL DISPUTES, CLAIMS OR OTHER MATTER OF ANY DESCRIPTION ARISING OUT OF, IN CONNECTION WITH OR IN ANY WAY RELATED OR INCIDENT TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT (INCLUDING A CLAIM FOR PERSONAL INJURY, ILLNESS OR DEATH OF A GUEST) MUST BE LITIGATED, IF AT ALL, IN AND BEFORE THE COURTS OF ENGLAND AND WALES, TO THE EXCLUSION OF ALL OTHER COURTS OR TRIBUNALS. GUEST HEREBY CONSENTS TO JURISDICTION AND WAIVES ANY VENUE OR OTHER OBJECTION THAT GUEST MAY HAVE TO ANY SUCH ACTION OR PROCEEDING BEING BROUGHT IN THE COURTS OF ENGLAND AND WALES. (ii) GOVERNING LAW: THIS AGREEMENT AND ALL DISPUTES OR CLAIMS WHATSOEVER BY GUEST ARISING FROM OR RELATED TO THIS AGREEMENT SHALL IN ALL RESPECTS, AND WITHOUT REGARD TO CONFLICT OF LAW PRINCIPLES, BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH ENGLISH LAW.",
           "notes": []
         },
         "other": {
@@ -205,7 +210,7 @@
             "conditions": null
           },
           "clauseRef": "Section 10.b(ii)(B)",
-          "quote": "(B) FOR ALL OTHER CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER, THE VESSEL OR THE TRANSPORT FOR ANY CAUSE OF ACTION ARISING OUT OF OR RELATED TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT, UNLESS ARBITRATION IS COMMENCED WITHIN ONE (1) YEAR FROM THE DATE SUCH CAUSE AROSE OR BE FOREVER BARRED",
+          "quote": "(B) FOR ALL OTHER CLAIMS: NO SUIT SHALL BE MAINTAINABLE AGAINST THE CARRIER, THE VESSEL OR THE TRANSPORT FOR ANY CAUSE OF ACTION ARISING OUT OF OR RELATED TO THIS AGREEMENT, THE CRUISE, CRUISETOUR, LAND TOUR OR TRANSPORT, UNLESS ARBITRATION IS COMMENCED WITHIN ONE (1) YEAR FROM THE DATE SUCH CAUSE AROSE OR BE FOREVER BARRED, NOTWITHSTANDING ANY PROVISION OF LAW OF ANY STATE, TERRITORY OR COUNTRY TO THE CONTRARY.",
           "forumClauseRef": null,
           "forumQuote": null,
           "notes": [
@@ -234,17 +239,20 @@
         {
           "code": "VERSION_UNDATED",
           "severity": "warn",
-          "message": "The PDF carries no date and the footer code COA110818 may point to a 2018 edition. Re-verify against the live U.S. guest terms page before launch."
+          "message": "The PDF carries no date and the footer code COA110818 may point to a 2018 edition. Re-verify against the live U.S. guest terms page before launch.",
+          "publicMessage": "This contract PDF shows no date. It may be an older edition, so check the contract attached to your own booking."
         },
         {
           "code": "RESALE_CONTRACT",
           "severity": "info",
-          "message": "Celebrity publishes a separate Resale Cruise Ticket Contract for guests who bought through a third party or on a charter; its terms were not read."
+          "message": "Celebrity publishes a separate Resale Cruise Ticket Contract for guests who bought through a third party or on a charter; its terms were not read.",
+          "publicMessage": "Celebrity publishes a separate Resale Cruise Ticket Contract for guests who bought through a third party or on a charter; those terms are not covered here."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "The contract in force at booking may differ from the current PDF."
+          "message": "The contract in force at booking may differ from the current PDF.",
+          "publicMessage": "The contract in force at booking may differ from the version shown here."
         }
       ],
       "rules": {
@@ -319,17 +327,20 @@
         {
           "code": "FILENAME_CHANGES",
           "severity": "info",
-          "message": "The PDF filename contains the month (February_2026). When NCL publishes a new edition the URL changes; the watcher should also check the downloads index page."
+          "message": "The PDF filename contains the month (February_2026). When NCL publishes a new edition the URL changes; the watcher should also check the downloads index page.",
+          "publicMessage": "Norwegian's contract PDF filename includes the month and can change when a new edition is published."
         },
         {
           "code": "SERVICE_NOT_STATED",
           "severity": "info",
-          "message": "No service-of-process window was found in the injury clause."
+          "message": "No service-of-process window was found in the injury clause.",
+          "publicMessage": "The injury clause does not state a time limit for serving the lawsuit."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "The contract in force at booking may differ."
+          "message": "The contract in force at booking may differ.",
+          "publicMessage": "The contract in force at booking may differ from the version shown here."
         }
       ],
       "rules": {
@@ -421,22 +432,26 @@
         {
           "code": "PRIMARY_NOT_VERIFIED",
           "severity": "block",
-          "message": "The notice, suit and forum figures were NOT read in MSC's own contract text. The fetched copy lacked the claims section. They come from a law-firm page and search excerpts of MSC's terms. Verify in a browser before showing as fact."
+          "message": "The notice, suit and forum figures were NOT read in MSC's own contract text. The fetched copy lacked the claims section. They come from a law-firm page and search excerpts of MSC's terms. Verify in a browser before showing as fact.",
+          "publicMessage": "These figures were not read in MSC's own contract text. They come from secondary sources. Check your ticket contract."
         },
         {
           "code": "FETCH_BLOCKED",
           "severity": "warn",
-          "message": "MSC's site returns 401 to plain HTTP requests; the contract watcher cannot monitor it with curl."
+          "message": "MSC's site returns 401 to plain HTTP requests; the contract watcher cannot monitor it with curl.",
+          "publicMessage": "MSC's contract could not be downloaded automatically from their site. Check the contract on MSC's site or your ticket."
         },
         {
           "code": "ITINERARY_FORUM",
           "severity": "warn",
-          "message": "Forum depends on itinerary: S.D. Florida for voyages with a U.S. port; courts of Naples, Italy otherwise; Bahamian courts for events at Ocean Cay (per secondary source)."
+          "message": "Forum depends on itinerary: S.D. Florida for voyages with a U.S. port; courts of Naples, Italy otherwise; Bahamian courts for events at Ocean Cay (per secondary source).",
+          "publicMessage": "Forum depends on itinerary: Southern District of Florida for voyages with a U.S. port; courts of Naples, Italy otherwise; Bahamian courts for events at Ocean Cay (from secondary sources)."
         },
         {
           "code": "SERVICE_NOT_VERIFIED",
           "severity": "info",
-          "message": "Service-of-process window not verified."
+          "message": "Service-of-process window not verified.",
+          "publicMessage": "Service-of-process time limit not verified in the contract."
         }
       ],
       "rules": {
@@ -494,12 +509,14 @@
         {
           "code": "US_TEXT_NOT_CONFIRMED",
           "severity": "warn",
-          "message": "The U.S. contract URL redirected to the en-int page. A separate U.S.-specific text was not confirmed."
+          "message": "The U.S. contract URL redirected to the en-int page. A separate U.S.-specific text was not confirmed.",
+          "publicMessage": "A separate U.S.-specific contract text was not confirmed; the linked page redirected to the international version."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "The cancellation section differs by booking date, so other sections may too."
+          "message": "The cancellation section differs by booking date, so other sections may too.",
+          "publicMessage": "Some sections differ by booking date, so earlier bookings may use different terms."
         }
       ],
       "rules": {
@@ -529,7 +546,7 @@
           "clauseRef": "Claims for Injury, Illness or Death (limitations)",
           "quote": "Claims for Injury, Illness or Death: In cases involving claims for Emotional Harm, bodily injury, illness to or death of any Guest, no lawsuit may be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to Carrier within 6 months from the date of the Emotional Harm, bodily injury, illness or death, (2) a lawsuit on such a claim is filed within 1 year from the date of the injury, illness or death, and (3) valid service of the lawsuit is made within 90 days of filing the complaint.",
           "forumClauseRef": "Claims for Injury, Illness or Death (forum)",
-          "forumQuote": "Claims for Injury, Illness or Death: All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever, including without limitation those arising out of or relating to this Passage Contract or Your Cruise, shall be litigated in and before the United States District Court for the Southern District of Florida in Miami, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in Miami-Dade County, Florida, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale. You consent to jurisdiction and waive any objection that may be available to any such action being brought in such courts. All Other Claims; Agreement to Arbitrate: All [...]",
+          "forumQuote": "Claims for Injury, Illness or Death: All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever, including without limitation those arising out of or relating to this Passage Contract or Your Cruise, shall be litigated in and before the United States District Court for the Southern District of Florida in Miami, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in Miami-Dade County, Florida, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale. You consent to jurisdiction and waive any objection that may be available to any such action being brought in such courts.",
           "notes": []
         },
         "other": {
@@ -582,17 +599,20 @@
         {
           "code": "FORUM_NOT_FLORIDA",
           "severity": "info",
-          "message": "Forum is W.D. Washington at Seattle (King County court as fallback). Some law-firm pages say Miami for some editions; the current contract says Seattle."
+          "message": "Forum is W.D. Washington at Seattle (King County court as fallback). Some law-firm pages say Miami for some editions; the current contract says Seattle.",
+          "publicMessage": "The current contract names the Western District of Washington at Seattle (King County court as fallback), not Miami."
         },
         {
           "code": "SECONDARY_CONFLICT",
           "severity": "warn",
-          "message": "Sky Law Firm and others describe the forum as varying by edition. Re-verify on each contract change."
+          "message": "Sky Law Firm and others describe the forum as varying by edition. Re-verify on each contract change.",
+          "publicMessage": "Some secondary sources describe the forum as varying by edition. The current contract text names Seattle."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "Different editions may apply to earlier bookings."
+          "message": "Different editions may apply to earlier bookings.",
+          "publicMessage": "Different editions may apply to earlier bookings."
         }
       ],
       "rules": {
@@ -622,7 +642,7 @@
           "clauseRef": "Claims for Injury, Illness or Death (limitations)",
           "quote": "(i) Claims for Injury, Illness or Death : In cases involving claims for Emotional Harm, bodily injury, illness to or death of any Guest, no lawsuit may be brought against Carrier unless (1) written notice giving full particulars of the claim is delivered to Carrier within 6 months from the date of the Emotional Harm, bodily injury, illness or death, (2) a lawsuit on such a claim is filed within 1 year from the date of the injury, illness or death, and (3) valid service of the lawsuit is made within 90 days of filing the complaint.",
           "forumClauseRef": "Claims for Injury, Illness or Death (forum)",
-          "forumQuote": "(i) Claims for Injury, Illness or Death : All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever including without limitation those arising out of or relating to this Cruise Contract or Your Cruise, Cruisetour, Land Trip(s), or Air Package shall be litigated in and before the United States District Court for the Western District of Washington at Seattle, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in King County, State of Washington, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale. You consent to jurisdiction and waive any objection that may be available to any such action being brought in such [...]",
+          "forumQuote": "(i) Claims for Injury, Illness or Death : All claims or disputes involving Emotional Harm, bodily injury, illness to or death of any Guest whatsoever including without limitation those arising out of or relating to this Cruise Contract or Your Cruise, Cruisetour, Land Trip(s), or Air Package shall be litigated in and before the United States District Court for the Western District of Washington at Seattle, or as to those lawsuits over which the Federal Courts of the United States lack subject matter jurisdiction, before a court located in King County, State of Washington, U.S.A., to the exclusion of the courts of any other country, state, city, municipality, county or locale.",
           "notes": []
         },
         "other": {
@@ -673,17 +693,20 @@
         {
           "code": "VERSION_UNDATED",
           "severity": "warn",
-          "message": "Only 'Version #16' is shown; no date. Use the version number as the change signal."
+          "message": "Only 'Version #16' is shown; no date. Use the version number as the change signal.",
+          "publicMessage": "Disney's contract shows a version number (#16) but no date."
         },
         {
           "code": "FORUM_NOT_MIAMI",
           "severity": "info",
-          "message": "Forum is a Brevard County, Florida court or the M.D. Florida Orlando Division, not Miami."
+          "message": "Forum is a Brevard County, Florida court or the M.D. Florida Orlando Division, not Miami.",
+          "publicMessage": "Forum is a Brevard County, Florida court or the Middle District of Florida, Orlando Division, not Miami."
         },
         {
           "code": "OTHER_CLAIMS_PARTIAL",
           "severity": "info",
-          "message": "Only the property-claim clock was extracted for non-injury claims."
+          "message": "Only the property-claim clock was extracted for non-injury claims.",
+          "publicMessage": "Only the property-claim clock was extracted for non-injury claims."
         }
       ],
       "rules": {
@@ -766,17 +789,20 @@
         {
           "code": "RESIDENCE_SPLIT",
           "severity": "info",
-          "message": "This contract applies to guests whose primary country of residence is outside the UK and EEA. UK/EEA residents have separate booking terms that were not read."
+          "message": "This contract applies to guests whose primary country of residence is outside the UK and EEA. UK/EEA residents have separate booking terms that were not read.",
+          "publicMessage": "This contract applies to guests whose primary country of residence is outside the UK and EEA. UK/EEA residents have separate booking terms that were not read here."
         },
         {
           "code": "MODIFY_WITHOUT_NOTICE",
           "severity": "info",
-          "message": "The contract says the carrier may change terms with or without notice."
+          "message": "The contract says the carrier may change terms with or without notice.",
+          "publicMessage": "The contract says the carrier may change terms with or without notice."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "Earlier bookings may be governed by earlier versions."
+          "message": "Earlier bookings may be governed by earlier versions.",
+          "publicMessage": "Earlier bookings may be governed by earlier versions."
         }
       ],
       "rules": {
@@ -857,22 +883,26 @@
         {
           "code": "FORUM_CHANGED",
           "severity": "warn",
-          "message": "The current contract (Nov 9, 2026) selects the Civil Court of Basel-Stadt, Switzerland. The edition coded 210416 (likely April 2021) still hosted on docs.vikingcruises.com selects the C.D. California in Los Angeles. Law-firm pages disagree with each other. This is the clearest example of why versions must be dated."
+          "message": "The current contract (Nov 9, 2026) selects the Civil Court of Basel-Stadt, Switzerland. The edition coded 210416 (likely April 2021) still hosted on docs.vikingcruises.com selects the C.D. California in Los Angeles. Law-firm pages disagree with each other. This is the clearest example of why versions must be dated.",
+          "publicMessage": "The current contract (November 9, 2026) selects the Civil Court of Basel-Stadt, Switzerland. An older edition still online names a court in Los Angeles. Check the contract attached to your booking."
         },
         {
           "code": "OLD_PDF_STILL_LIVE",
           "severity": "warn",
-          "message": "Do not source rules from docs.vikingcruises.com/pdf/3-210416_PassengerTicketContract-US.pdf."
+          "message": "Do not source rules from docs.vikingcruises.com/pdf/3-210416_PassengerTicketContract-US.pdf.",
+          "publicMessage": "An older passenger ticket contract PDF is still online. This page uses the current contract dated November 9, 2026."
         },
         {
           "code": "MISSISSIPPI_RIVER",
           "severity": "info",
-          "message": "Cruises on the Mississippi River use the General Maritime Law of the U.S. and the E.D. Louisiana (New Orleans)."
+          "message": "Cruises on the Mississippi River use the General Maritime Law of the U.S. and the E.D. Louisiana (New Orleans).",
+          "publicMessage": "Cruises on the Mississippi River use U.S. general maritime law and the Eastern District of Louisiana in New Orleans."
         },
         {
           "code": "CONTRACT_BY_BOOKING",
           "severity": "info",
-          "message": "Earlier bookings may be governed by earlier editions."
+          "message": "Earlier bookings may be governed by earlier editions.",
+          "publicMessage": "Earlier bookings may be governed by earlier editions."
         }
       ],
       "rules": {
@@ -902,7 +932,7 @@
           "clauseRef": "Article 16 (time limits for claims)",
           "quote": "CLAIMS FOR PERSONAL INJURY, ILLNESS OR DEATH. NO SUIT SHALL BE MAINTAINABLE AGAINST US FOR PERSONAL INJURY, ILLNESS OR DEATH OF ANY PASSENGER, AND ANY SUCH SUIT SHALL BE FORFEITED, UNLESS WRITTEN NOTICE OF THE CLAIM WITH FULL PARTICULARS SHALL BE DELIVERED TO US WITHIN SIX (6) MONTHS FROM THE DATE WHEN SUCH PERSONAL INJURY, ILLNESS OR DEATH OF THE PASSENGER OCCURRED; AND IN NO EVENT SHALL ANY SUIT AGAINST US WITH RESPECT TO PERSONAL INJURY, ILLNESS OR DEATH BE MAINTAINABLE, AND ANY SUCH SUIT SHALL BE FORFEITED, UNLESS SUIT SHALL BE COMMENCED IN THE FORUM DESIGNATED IN ARTICLE 17 WITHIN ONE (1) YEAR FROM THE DATE WHEN THE PERSONAL INJURY, ILLNESS OR DEATH OF THE PASSENGER OCCURRED AND SUCH SUIT IS SERVED WITHIN 120 DAYS OF FILING.",
           "forumClauseRef": "Article 17(a)",
-          "forumQuote": "EXCEPT FOR CRUISE TOURS INVOLVING TRAVEL ON THE MISSISSIPPI RIVER, YOU AGREE THAT ANY DISPUTE WHATSOEVER IN CONNECTION WITH, RELATED TO, OR ARISING DIRECTLY OR INDIRECTLY FROM A CRUISE TOUR OR THIS PASSENGER TICKET CONTRACT SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE THE CIVIL COURT OF THE CANTON OF BASEL-STADT (ZIVILGERICHT BASEL-STADT), TO THE EXCLUSION OF THE COURTS OF ANY OTHER COUNTRY, STATE, CITY, MUNICIPALITY, COUNTY OR LOCALE. YOU CONSENT TO JURISDICTION AND WAIVE ANY OBJECTION THAT MAY BE AVAILABLE TO ANY SUCH ACTION BEING BROUGHT IN SUCH COURT. YOU AGREE THAT THE CHOICE OF LAW AND FORUM SELECTION PROVISION IN THIS PARAGRAPH APPLY NOT JUST TO DISPUTES IN WHICH WE ARE A PARTY, BUT TO LITIGATION IN WHICH ANY",
+          "forumQuote": "EXCEPT FOR CRUISE TOURS INVOLVING TRAVEL ON THE MISSISSIPPI RIVER, YOU AGREE THAT ANY DISPUTE WHATSOEVER IN CONNECTION WITH, RELATED TO, OR ARISING DIRECTLY OR INDIRECTLY FROM A CRUISE TOUR OR THIS PASSENGER TICKET CONTRACT SHALL BE LITIGATED, IF AT ALL, IN AND BEFORE THE CIVIL COURT OF THE CANTON OF BASEL-STADT (ZIVILGERICHT BASEL-STADT), TO THE EXCLUSION OF THE COURTS OF ANY OTHER COUNTRY, STATE, CITY, MUNICIPALITY, COUNTY OR LOCALE. YOU CONSENT TO JURISDICTION AND WAIVE ANY OBJECTION THAT MAY BE AVAILABLE TO ANY SUCH ACTION BEING BROUGHT IN SUCH COURT. YOU AGREE THAT THE CHOICE OF LAW AND FORUM SELECTION PROVISION IN THIS PARAGRAPH APPLY NOT JUST TO DISPUTES IN WHICH WE ARE A PARTY, BUT TO LITIGATION IN WHICH ANY THIRD PARTY BENEFICIARY (AS DESCRIBED IN ARTICLE 2 ABOVE) IS A PARTY AS WELL.",
           "notes": []
         },
         "other": {

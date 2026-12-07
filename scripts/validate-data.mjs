@@ -38,7 +38,14 @@ for (const line of doc.lines ?? []) {
 
   for (const f of line.flags ?? []) {
     if (!f.code || !f.message) err(id, "flag needs code and message");
+    if (!f.publicMessage) err(id, `flag ${f.code} needs publicMessage`);
     if (!SEVERITIES.includes(f.severity)) err(id, `flag ${f.code} bad severity`);
+    const publicLow = String(f.publicMessage).toLowerCase();
+    for (const bad of ["hash", "watcher", "curl", "fetch", "re-verify", "launch"]) {
+      if (publicLow.includes(bad)) {
+        err(id, `flag ${f.code} publicMessage must not contain '${bad}'`);
+      }
+    }
   }
   if (line.verificationStatus !== "verified" && !(line.flags ?? []).some((f) => f.severity !== "info")) {
     err(id, "non-'verified' entries must carry at least one warn/block flag explaining why");
@@ -62,6 +69,15 @@ for (const line of doc.lines ?? []) {
       err(rid, "rule with deadlines must include the verbatim clause quote");
     }
     if (rule.quote && rule.quote.length < 40) err(rid, "quote suspiciously short");
+    for (const field of ["quote", "forumQuote"]) {
+      const q = rule[field];
+      if (typeof q !== "string" || !q.trim()) continue;
+      const trimmed = q.trimEnd();
+      const end = trimmed[trimmed.length - 1];
+      if (![".", ";", ")"].includes(end)) {
+        err(rid, `${field} must end with '.', ';', or ')' (got '${end}')`);
+      }
+    }
   }
   if (!line.rules?.injury) err(id, "rules.injury is required");
 }

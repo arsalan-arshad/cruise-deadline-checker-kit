@@ -92,7 +92,7 @@ export default async function CruiseLinePage({ params }: PageProps) {
               key={flag.code}
               className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
             >
-              {flag.message}
+              {flag.publicMessage}
             </p>
           ))
         : null}
@@ -120,7 +120,9 @@ export default async function CruiseLinePage({ params }: PageProps) {
               <th scope="row" className="py-2 pr-4 font-medium">
                 Service of process
               </th>
-              <td className="py-2">{formatService(injury.serviceDays)}</td>
+              <td className="py-2">
+                {formatService(injury.serviceDays, line.verificationStatus)}
+              </td>
             </tr>
             <tr className="border-b border-slate-200">
               <th scope="row" className="py-2 pr-4 font-medium">

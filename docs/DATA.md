@@ -66,8 +66,15 @@ Source of truth: `data/cruise-lines.json`. Validator: `node scripts/validate-dat
 ### Flag
 
 ```json
-{ "code": "VERSION_UNDATED", "severity": "info" | "warn" | "block", "message": "text shown to humans" }
+{
+  "code": "VERSION_UNDATED",
+  "severity": "info" | "warn" | "block",
+  "message": "internal note for editors / reviewers",
+  "publicMessage": "plain English shown to visitors"
+}
 ```
+
+The site renders only `publicMessage`. Keep `message` for internal use (watcher notes, hashes, re-verify reminders). Never put hash, watcher, curl, fetch, re-verify, or launch wording in `publicMessage`.
 
 `block` means the numbers are not confirmed; the UI must label results "not confirmed in the contract". `warn` shows a visible warning. `info` shows as a small note.
 

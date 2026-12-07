@@ -43,7 +43,10 @@ export type Forum = {
 export type Flag = {
   code: string;
   severity: Severity;
+  /** Internal note for editors / reviewers. Never render to visitors. */
   message: string;
+  /** Plain-English warning or note shown on the site. */
+  publicMessage: string;
 };
 
 export type SourceWatch = {
