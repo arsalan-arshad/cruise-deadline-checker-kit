@@ -5,8 +5,9 @@
 FROM node:20-bookworm-slim AS build
 WORKDIR /app
 
-# Railway injects service variables at build time; declare ARG so Docker layers can see them.
-ARG NEXT_PUBLIC_SITE_URL=https://example.com
+# Railway injects service variables (including NEXT_PUBLIC_SITE_URL) into the build
+# environment. Do not ARG-default it to example.com — that overrides the live host.
+ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 
 COPY package.json package-lock.json* ./
