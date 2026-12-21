@@ -18,7 +18,7 @@ Cruise lines change ticket contracts without notice (Virgin's contract says it m
 4. If the hash differs: the line is listed under "Changed" in `data/snapshots/report.md` with a diff of removed and added sentences and a review checklist.
 5. If a fetch fails (HTTP error, bot-check page, or a digest under 500 characters): the failure counter increments; at two consecutive failures it is added to the report.
 6. Lines with `fetchMode` `browser` or `manual` are skipped and listed. On the first Monday of each month the workflow opens a "Manual contract check due" issue for them (today: MSC and Virgin Voyages).
-7. Commits refreshed snapshots (`[skip ci]`), and opens a GitHub issue labelled `contract-change` when there is something to review.
+7. Pushes refreshed snapshots to the `contract-watch/snapshots` branch and opens or updates a pull request into `main`. It does not push to `main` (Protect main requires a pull request and the `validate` check). It still opens a GitHub issue labelled `contract-change` when there is something to review, even if that snapshot pull request is used. The issue steps run if a later snapshot step fails.
 
 ## Coverage on 2026-12-07 (tested with a local run)
 
@@ -46,7 +46,7 @@ Cruise lines change ticket contracts without notice (Virgin's contract says it m
 ## Setup steps
 
 1. Push the repo to GitHub (private is fine). Actions must be enabled.
-2. Settings → Actions → General → Workflow permissions: "Read and write permissions".
+2. Settings → Actions → General → Workflow permissions: "Read and write permissions", and "Allow GitHub Actions to create and approve pull requests". The watcher needs `contents: write`, `issues: write`, and `pull-requests: write`. Do not bypass Protect main for the bot.
 3. Run the workflow once with "Run workflow" (workflow_dispatch) to confirm it passes. Expect no issue on the first run because baselines already exist.
 4. Optional: add a GitHub notification or an email routing rule for issues labelled `contract-change`.
 5. Test: edit one hash in `data/snapshots/hashes.json` locally, run `node scripts/contract-watch.mjs`, and confirm the line shows as "Changed" in `data/snapshots/report.md`.

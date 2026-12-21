@@ -69,9 +69,9 @@ The weekly GitHub Action (`.github/workflows/contract-watch.yml`) and `scripts/c
 Confirmed workflow behaviour (do not change lightly):
 
 1. Runs `node scripts/validate-data.mjs` first.
-2. Fetches curl-mode contracts, updates digests under `data/snapshots/` (committed baselines), never the rules JSON.
-3. Permissions: `contents: write` (snapshot commits) and `issues: write` (review issues).
-4. Opens a `contract-change` issue when something needs a human; monthly `manual-check` for MSC and Virgin Voyages.
+2. Fetches curl-mode contracts, updates digests under `data/snapshots/`, never the rules JSON.
+3. Permissions: `contents: write` (snapshot branch), `issues: write` (review issues), and `pull-requests: write` (snapshot PR). Does not push to `main`.
+4. Opens or updates a snapshot pull request on `contract-watch/snapshots`, then still opens a `contract-change` issue when something needs a human; monthly `manual-check` for MSC and Virgin Voyages.
 
 ### Run locally
 
@@ -94,7 +94,7 @@ Copied from `docs/MONITORING.md`:
 
 ### Turn on GitHub Actions
 
-1. Settings → Actions → General → Workflow permissions: **Read and write permissions**.
+1. Settings → Actions → General → Workflow permissions: **Read and write permissions**, and **Allow GitHub Actions to create and approve pull requests**.
 2. Actions → contract-watch → **Run workflow** once to confirm it passes (baselines already exist, so expect no issue on a quiet first run).
 
 ## Privacy and accessibility
