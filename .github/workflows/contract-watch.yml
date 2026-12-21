@@ -1,8 +1,9 @@
 name: contract-watch
 
 # Weekly: fetch each cruise line's contract page, hash the claim-related text, compare with the
-# committed snapshot, and open a GitHub issue for a human when something changed or a fetch keeps failing.
-# The workflow NEVER edits data/cruise-lines.json. See docs/MONITORING.md.
+# committed snapshot, open a pull request with refreshed snapshots, and open a GitHub issue for a
+# human when something changed or a fetch keeps failing. Never pushes to main (Protect main requires
+# a PR + validate). The workflow NEVER edits data/cruise-lines.json. See docs/MONITORING.md.
 
 on:
   schedule:
@@ -10,8 +11,9 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write # commit refreshed snapshots
-  issues: write   # open review issues
+  contents: write       # push the snapshot branch (not main)
+  issues: write         # open review issues
+  pull-requests: write  # open or update the snapshot PR
 
 concurrency:
   group: contract-watch
@@ -23,6 +25,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Need history so force-with-lease can update the snapshot branch.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -38,19 +43,58 @@ jobs:
         id: watch
         run: node scripts/contract-watch.mjs
 
-      - name: Commit refreshed snapshots
+      - name: Open or update snapshot pull request
+        id: snapshot_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "contract-watch[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/snapshots/hashes.json data/snapshots/*.txt
-          if git diff --cached --quiet; then
-            echo "No snapshot changes."
-          else
-            git commit -m "chore(watch): refresh contract snapshots [skip ci]"
-            git push
+          set -euo pipefail
+
+          # Snapshots only. The watcher must never touch the rules file.
+          if ! git diff --quiet -- data/cruise-lines.json || ! git diff --cached --quiet -- data/cruise-lines.json; then
+            echo "Refusing to continue: data/cruise-lines.json changed during the watch run."
+            exit 1
           fi
 
+          git config user.name "contract-watch[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots/hashes.json data/snapshots/*.txt
+
+          if git diff --cached --quiet; then
+            echo "No snapshot changes."
+            echo "snapshot_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git commit -m "chore(watch): refresh contract snapshots"
+          if git fetch origin "+refs/heads/contract-watch/snapshots:refs/remotes/origin/contract-watch/snapshots"; then
+            git push --force-with-lease=refs/heads/contract-watch/snapshots:refs/remotes/origin/contract-watch/snapshots origin HEAD:refs/heads/contract-watch/snapshots
+          else
+            git push origin HEAD:refs/heads/contract-watch/snapshots
+          fi
+
+          body_file="$(mktemp)"
+          {
+            echo "Automated snapshot refresh from the contract watcher."
+            echo
+            echo "This pull request updates \`data/snapshots/\` only. It does **not** change \`data/cruise-lines.json\`."
+            echo "A human reviews the \`contract-change\` issue, then updates the rules file if a clause actually changed."
+            echo
+            echo "Review the snapshot diff before merging. Required check: \`validate\`."
+          } > "$body_file"
+
+          existing="$(gh pr list --head contract-watch/snapshots --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --title "chore(watch): refresh contract snapshots" --body-file "$body_file"
+            echo "Updated snapshot PR #${existing}."
+          else
+            gh pr create --base main --head contract-watch/snapshots --title "chore(watch): refresh contract snapshots" --body-file "$body_file"
+            echo "Opened snapshot PR."
+          fi
+          echo "snapshot_changed=true" >> "$GITHUB_OUTPUT"
+
       - name: Ensure labels exist
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -58,7 +102,7 @@ jobs:
           gh label create manual-check --color FBCA04 --description "Contracts that cannot be fetched by curl" || true
 
       - name: Open an issue when a contract changed or a fetch keeps failing
-        if: steps.watch.outputs.needs_issue == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.needs_issue == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -68,7 +112,7 @@ jobs:
             --body-file data/snapshots/report.md
 
       - name: Monthly reminder for contracts the watcher cannot fetch (MSC, Virgin Voyages)
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
