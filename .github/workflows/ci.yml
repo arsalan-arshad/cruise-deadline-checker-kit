@@ -7,6 +7,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Snapshot PRs opened by GITHUB_TOKEN do not start pull_request CI.
+  # contract-watch dispatches this workflow on contract-watch/snapshots so
+  # the required `validate` check still runs on that snapshot SHA.
+  workflow_dispatch: {}
 
 permissions:
   contents: read

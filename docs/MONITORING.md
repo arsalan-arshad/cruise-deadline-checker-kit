@@ -18,7 +18,7 @@ Cruise lines change ticket contracts without notice (Virgin's contract says it m
 4. If the hash differs: the line is listed under "Changed" in `data/snapshots/report.md` with a diff of removed and added sentences and a review checklist.
 5. If a fetch fails (HTTP error, bot-check page, or a digest under 500 characters): the failure counter increments; at two consecutive failures it is added to the report.
 6. Lines with `fetchMode` `browser` or `manual` are skipped and listed. On the first Monday of each month the workflow opens a "Manual contract check due" issue for them (today: MSC and Virgin Voyages).
-7. Pushes refreshed snapshots to the `contract-watch/snapshots` branch and opens or updates a pull request into `main`. It does not push to `main` (Protect main requires a pull request and the `validate` check). It still opens a GitHub issue labelled `contract-change` when there is something to review, even if that snapshot pull request is used. The issue steps run if a later snapshot step fails.
+7. Pushes refreshed snapshots to the `contract-watch/snapshots` branch and opens or updates a pull request into `main`. It does not push to `main` (Protect main requires a pull request and the `validate` check). Because a pull request opened with `GITHUB_TOKEN` does not start `pull_request` CI, the watcher then dispatches `.github/workflows/ci.yml` on `contract-watch/snapshots` so `validate` still runs on that snapshot SHA. It still opens a GitHub issue labelled `contract-change` when there is something to review, even if that snapshot pull request is used. The issue steps run if a later snapshot step fails.
 
 ## Coverage on 2026-12-07 (tested with a local run)
 

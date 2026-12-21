@@ -14,6 +14,7 @@ permissions:
   contents: write       # push the snapshot branch (not main)
   issues: write         # open review issues
   pull-requests: write  # open or update the snapshot PR
+  actions: write        # dispatch ci.yml on the snapshot SHA (GITHUB_TOKEN PRs skip pull_request CI)
 
 concurrency:
   group: contract-watch
@@ -92,6 +93,11 @@ jobs:
             echo "Opened snapshot PR."
           fi
           echo "snapshot_changed=true" >> "$GITHUB_OUTPUT"
+
+          # GITHUB_TOKEN pull_request events do not start CI. Dispatch validate
+          # on the snapshot branch so Protect main sees the check on that SHA.
+          gh workflow run ci.yml --ref contract-watch/snapshots
+          echo "Dispatched ci.yml on contract-watch/snapshots."
 
       - name: Ensure labels exist
         if: ${{ !cancelled() }}
