@@ -70,8 +70,8 @@ Confirmed workflow behaviour (do not change lightly):
 
 1. Runs `node scripts/validate-data.mjs` first.
 2. Fetches curl-mode contracts, updates digests under `data/snapshots/`, never the rules JSON.
-3. Permissions: `contents: write` (snapshot branch), `issues: write` (review issues), and `pull-requests: write` (snapshot PR). Does not push to `main`.
-4. Opens or updates a snapshot pull request on `contract-watch/snapshots`, then still opens a `contract-change` issue when something needs a human; monthly `manual-check` for MSC and Virgin Voyages.
+3. Permissions: `contents: write` (snapshot branch), `issues: write` (review issues), `pull-requests: write` (snapshot PR), and `actions: write` (dispatch `ci.yml` on the snapshot branch). Does not push to `main`.
+4. Opens or updates a snapshot pull request on `contract-watch/snapshots`, dispatches `validate` on that snapshot SHA, then still opens a `contract-change` issue when something needs a human; monthly `manual-check` for MSC and Virgin Voyages.
 
 ### Run locally
 
